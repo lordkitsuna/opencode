@@ -142,8 +142,6 @@
     "bun-types": "1.4.4",
     "effect": "catalog:",
     "open": "11.0.4",
-    "astro": "catalog:",
-    "@astrojs/starlight": "catalog:",
     "solid-js": "catalog:"
   },
   "patchedDependencies": {
