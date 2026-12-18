@@ -39,3 +39,6 @@ tsconfig.tsbuildinfo
 
 # Legal drafts pending review are kept outside the repository; never copy them in.
 legal-drafts-private/
+
+# Agent scratch memory (TASK.md, WORK.md); never committed.
+.agent-tmp/
