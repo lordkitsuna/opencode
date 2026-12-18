@@ -1,12 +1,12 @@
 - After changing the public Protocol or Server `HttpApi`, run `bun run generate` from `packages/client`. Do not edit generated client files directly.
 - Keep runtime dependencies directed from Schema to Core and Protocol, then from Core and Protocol to Server. Client runtime code may depend on Schema and Protocol but never Core or Server; `sdk` composes Client, Core, and Server.
-- This repository does not use Changesets. Do not add `.changeset` files; follow the existing release workflow instead.
+- This repository does not use Changesets. Do not add `.changeset` files. The fork has no release pipeline (see `docs/DECISIONS.md`).
 - This fork's base branch is `local` (upstream v2.2.7). Base branches and worktrees on `origin/local`, target PRs at `local`, and diff against `origin/local`. `dev` is an untouched mirror of upstream for comparisons; never commit to it. See "Fork: local inference only" below.
 
 ## Fork: local inference only
 
 - This is `lordkitsuna/opencode`, a fork of upstream v2.2.7 (`fedc6f208a`), chosen because it is the last version whose subagent tool runs in the foreground by default (`packages/core/src/tool/plugin/subagent.ts`; removed upstream in v2.3.0). Keep that behaviour.
-- Goal: remove every cloud feature so the fork runs against local inference only. Kept: the desktop app (Electron, with the CLI as its `serve` sidecar), the web GUI, and local providers (Ollama, LM Studio, vLLM, `local`, and the generic OpenAI- and Anthropic-compatible protocols). Dropped: the TUI, the VS Code extension, hosted providers, opencode.ai services, hosting and deployment.
+- Goal: remove every cloud feature so the fork runs against local inference only. Kept: the TUI, the CLI (including `run`, the inline "mini" mode and ACP), the desktop app (Electron, with the CLI as its `serve` sidecar), the web GUI, and local providers (Ollama, LM Studio, vLLM, `local`, and the generic OpenAI- and Anthropic-compatible protocols). Dropped: the VS Code extension, hosted providers, opencode.ai services, hosting and deployment.
 - `docs/inventory/cloud-features.md` lists what is being removed, with evidence and the step that removes it. Update it in the same commit as each removal. Lasting decisions and gotchas go in `docs/DECISIONS.md`.
 - `PROGRESS.md` (State and Next) says where the work stands; `HISTORY.md` has one entry per finished step. Search `HISTORY.md` rather than reading it in full.
 - Never open, comment on or push to upstream. Refer to upstream issues and PRs by number in plain text ("upstream issue 64073"), not as links or `owner/repo#N`.
@@ -33,6 +33,8 @@
 | ui          | 620  | 0    | 0    |
 
 The other packages pass with no failures or skips: schema 92, util 140, protocol 14, plugin 37, merman 508, latex 123, patchmark 23, plugin-browser 89, http-recorder 53, httpapi-codegen 103, sdk 39, simulation 48, function 7, nav-menus 11, theme 2, script 6.
+
+Removed since the baseline: `function` (step `remove-deploy-infra`, 7 tests); `bun run check` now runs 27 turbo tasks.
 
 The 8 failures came from a cloud container (root user, no IPv6, git 2.43, UTC), not from the code: server's 3 OpenAI OAuth callback tests fail with `EAFNOSUPPORT` on IPv6 listen; core's 2 `flock` "unwritable lock root" tests can't fail as root; core's 2 git error-message tests and codemode's invalid-Date setter test are inferred to depend on the git version and time zone. Re-check them on a normal machine before treating them as regressions.
 
