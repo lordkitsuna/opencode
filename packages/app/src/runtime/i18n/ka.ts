@@ -541,7 +541,6 @@ export const dict = {
   "workspace.status.dirty": "აღმოჩენილი ცვლილებები აღმოჩენილია ამ სამუშაო სივრცეში.",
   "workspace.delete.confirm": "სამუშაო სივრცის „{{name}}“ წაშლა?",
   "workspace.delete.button": "სამუშაო სივრცის წაშლა",
-  "dialog.usageExceeded.dontShowAgain": "აღარ მაჩვენო",
   "toast.migration.failed.title": "მონაცემების მიგრაცია ვერ შესრულდა",
   "command.session.background": "ფონურ რეჟიმში გადატანა",
   "settings.tab.preferences": "პარამეტრები",

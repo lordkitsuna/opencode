@@ -575,7 +575,6 @@ export const dict = {
   "workspace.status.dirty": "S-au detectat modificări necomasate în acest spațiu de lucru.",
   "workspace.delete.confirm": "Ștergi spațiul de lucru „{{name}}”?",
   "workspace.delete.button": "Șterge spațiul de lucru",
-  "dialog.usageExceeded.dontShowAgain": "Nu mai afișa",
   "provider.disconnect.toast.noCredentials.description":
     "Nu s-au găsit date de autentificare care pot fi eliminate pentru {{provider}}.",
   "provider.disconnect.toast.failed.description": "Nu s-a putut deconecta {{provider}}.",

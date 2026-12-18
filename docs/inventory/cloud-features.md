@@ -37,13 +37,19 @@ The first inventory planned a `remove-tui` step. The TUI, `opencode run`, the in
 
 ## 3. opencode.ai account and services (steps `remove-opencode-account`, `remove-remote-pairing`, then item by item)
 
+Removed in step `remove-opencode-account`:
+
+- Console account access (`packages/core/src/console-access.ts`) and the opencode provider plugin with its device login, Console-delivered skills, instructions and web search (`packages/core/src/plugin/provider/opencode.ts`), server-side watches (`opencode-watches.ts`), and the `OPENCODE_DISABLE_FREE_MODELS` filter in `packages/core/src/model.ts`.
+- Usage limits end to end: `packages/core/src/usage-limits.ts`, `packages/schema/src/usage-limits.ts`, the experimental route `/api/experimental/usage/limits` (protocol group, server handler, regenerated client, `packages/client/src/solid/data.ts`), the web GUI's Usage dialog and model usage labels (`packages/app/src/usage/`), and the TUI's `/usage` dialog, sidebar limit and prompt label.
+- The Go upsell and limit dialogs: web GUI (`go-upsell-hero*`, `usage-exceeded*`, `go-limit-tray`, and the ChatGPT usage-limit dialog that shared the hook) and TUI (`dialog-go-upsell`, `go-upsell-art`, the free-limit notice).
+- Producing the `provider.free-limit`, `provider.go-limit`, `provider.budget-limit` and `provider.model-budget-limit` session errors in `packages/core/src/session/to-session-error.ts`, and their special rendering in the TUI and `packages/session-ui`. The types stay in the session error schema; see `docs/DECISIONS.md`.
+
+Left for the provider step (section 5): `@opencode/ai`'s opencode adapter (`packages/ai/src/providers/opencode*`, still used by `system-one` decision-protocol tests), the `opencode` and `opencode-go` ids special-cased in model lists and sorting (for example `packages/tui/src/component/model-options.tsx:27`, `packages/tui/src/mini/footer.command.tsx:1128`, `packages/app/src/providers/models/unpaid.tsx`), the ChatGPT messages in `to-session-error.ts`, and the opencode-specific codes in `packages/ai/src/provider-error.ts:94-96`.
+
+Still to remove:
+
 | Item                                            | Evidence                                                                                                                                        |
 | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Console account / org login                     | `packages/core/src/console-access.ts:5` (`https://opencode.ai/console`) (verified)                                                              |
-| opencode provider (Zen/Go), its auth and org    | `packages/core/src/plugin/provider/opencode.ts:49-53`, `packages/ai/src/providers/opencode*` (verified)                                         |
-| Server-side "watches"                           | `packages/core/src/plugin/provider/opencode-watches.ts` (verified)                                                                              |
-| Usage limits / budgets from the console         | `packages/core/src/usage-limits.ts` (`GET /api/policies/current-budgets`), `packages/tui/src/util/usage-limits.ts` (verified)                   |
-| Go upsell dialog                                | `packages/tui/src/component/dialog-go-upsell.tsx`, `packages/app/src/providers/connect/go-upsell-hero*.ts(x)` (verified)                        |
 | Hosted voice via opencode inference             | `packages/core/src/voice.ts:137` (verified)                                                                                                     |
 | MCP OAuth client metadata hosted on opencode.ai | `packages/core/src/mcp/oauth.ts:34`, `:228-229` (verified). Remote MCP OAuth as a whole is a separate decision.                                 |
 | Remote pairing through OpenTunnel               | `packages/cli/src/services/remote-tunnel.ts:3-70`, `packages/cli/src/commands/handlers/pair.ts`, `packages/gui-plugins/src/pairing/` (verified) |

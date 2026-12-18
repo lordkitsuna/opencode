@@ -570,7 +570,6 @@ export const dict = {
   "workspace.status.dirty": "Ósamanlagdar broytingar funnar í hesum workspace.",
   "workspace.delete.confirm": 'Strika workspace "{{name}}"?',
   "workspace.delete.button": "Strika workspace",
-  "dialog.usageExceeded.dontShowAgain": "Vís ikki aftur",
   "provider.disconnect.toast.noCredentials.description":
     "Eingi trúnaðarupplýsingar, ið kunnu strikast, funnar fyri {{provider}}.",
   "provider.disconnect.toast.failed.description": "Tað eydnaðist ikki at slíta sambandið við {{provider}}.",

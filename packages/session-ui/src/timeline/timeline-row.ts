@@ -57,17 +57,9 @@ export namespace TimelineRow {
     ref: PartRef
   }> {}
 
-  /**
-   * `free-limit` marks OpenCode Zen's daily free allowance running out and `go-limit` an OpenCode Go subscription's
-   * usage limit. `budget-limit` marks an OpenCode Console budget
-   * on all spend pausing paid models, and `model-budget-limit` one pausing only the models it covers. `resetAt` is when
-   * the allowance or budget comes back, if known.
-   */
   export class Error extends Data.TaggedClass("Error")<{
     userMessageID: string
     text: string
-    kind?: "free-limit" | "go-limit" | "budget-limit" | "model-budget-limit"
-    resetAt?: number
   }> {}
 
   /** The active turn waits to retry its step: `attempt` counts tries, `next` is when the next one starts. */
@@ -150,11 +142,7 @@ export namespace TimelineRow {
       other.spacing === row.spacing &&
       sameGroup(other.group, row.group),
     Thinking: (row) => (other: TimelineRow) => Predicate.isTagged(other, "Thinking") && sameRef(other.ref, row.ref),
-    Error: (row) => (other: TimelineRow) =>
-      Predicate.isTagged(other, "Error") &&
-      other.text === row.text &&
-      other.kind === row.kind &&
-      other.resetAt === row.resetAt,
+    Error: (row) => (other: TimelineRow) => Predicate.isTagged(other, "Error") && other.text === row.text,
     Retry: (row) => (other: TimelineRow) =>
       Predicate.isTagged(other, "Retry") &&
       other.attempt === row.attempt &&
@@ -213,8 +201,6 @@ export type TimelineRowMap = {
   Error: {
     userMessageID: string
     text: string
-    kind?: "free-limit" | "go-limit" | "budget-limit" | "model-budget-limit"
-    resetAt?: number
   }
   CompactionQueued: { userMessageID: string; inboxID: string }
   TurnDiff: { userMessageID: string; messageID: string; from: string; files: readonly string[] }

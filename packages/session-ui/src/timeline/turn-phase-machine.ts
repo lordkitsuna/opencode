@@ -1,11 +1,7 @@
 import type { PartRef } from "./timeline-row"
 
-export type TurnLimitKind = "free-limit" | "go-limit" | "budget-limit" | "model-budget-limit"
-
 export type TurnErrorInfo = {
   readonly text: string
-  readonly kind?: TurnLimitKind
-  readonly resetAt?: number
 }
 
 export type TurnThinkingPlacement = "separate" | "grouped" | "hidden"
@@ -90,13 +86,7 @@ export function sameTurnPhase(a: TurnPhase, b: TurnPhase) {
   if (a.status === "retrying")
     return b.status === "retrying" && a.attempt === b.attempt && a.message === b.message && a.next === b.next
 
-  if (a.status === "failed")
-    return (
-      b.status === "failed" &&
-      a.error.text === b.error.text &&
-      a.error.kind === b.error.kind &&
-      a.error.resetAt === b.error.resetAt
-    )
+  if (a.status === "failed") return b.status === "failed" && a.error.text === b.error.text
 
   return a.status === b.status
 }

@@ -567,7 +567,6 @@ export const dict = {
   "workspace.status.dirty": "V tem delovnem prostoru so bile zaznane nespojene spremembe.",
   "workspace.delete.confirm": 'Izbrišem delovni prostor "{{name}}"?',
   "workspace.delete.button": "Izbriši delovni prostor",
-  "dialog.usageExceeded.dontShowAgain": "Ne prikaži več",
   "provider.disconnect.toast.noCredentials.description":
     "Za {{provider}} ni bilo mogoče najti odstranljivih poverilnic.",
   "provider.disconnect.toast.failed.description": "Odklop {{provider}} ni uspel.",

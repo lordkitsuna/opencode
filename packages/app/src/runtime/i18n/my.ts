@@ -611,7 +611,6 @@ export const dict = {
   "workspace.status.error": "git အခြေအနေကို အတည်မပြုနိုင်ပါ။",
   "workspace.status.dirty": "ဤလုပ်ငန်းခွင်တွင် ပေါင်းစပ်မထားသော အပြောင်းအလဲများကို တွေ့ရှိခဲ့သည်။",
   "workspace.delete.button": "အလုပ်ခွင်ကို ဖျက်ပါ။",
-  "dialog.usageExceeded.dontShowAgain": "ထပ်မပြပါနှင့်",
   "desktop.menu.installCli": "CLI ကို ထည့်သွင်းရန်...",
   "desktop.cli.installed.title": "CLI ထည့်သွင်းပြီးပါပြီ",
   "desktop.cli.installed.message":

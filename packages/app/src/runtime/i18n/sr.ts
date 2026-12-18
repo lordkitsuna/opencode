@@ -556,7 +556,6 @@ export const dict = {
   "workspace.status.dirty": "Необједињене промене су откривене у овом радном простору.",
   "workspace.delete.confirm": "Избрисати радни простор „{{name}}“?",
   "workspace.delete.button": "Избришите радни простор",
-  "dialog.usageExceeded.dontShowAgain": "Не приказуј поново",
   "provider.disconnect.toast.noCredentials.description": "Нису пронађени уклоњиви акредитиви за {{provider}}.",
   "provider.disconnect.toast.failed.description": "Прекидање везе са {{provider}} није успело.",
   "toast.migration.failed.title": "Пренос података није успео",

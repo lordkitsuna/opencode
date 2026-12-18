@@ -572,7 +572,6 @@ export const dict = {
   "workspace.status.dirty": "Ndryshime të pabashkuara u zbuluan në këtë hapësirë pune.",
   "workspace.delete.confirm": 'Të fshihet hapësira e punës "{{name}}"?',
   "workspace.delete.button": "Fshi hapësirën e punës",
-  "dialog.usageExceeded.dontShowAgain": "Mos e shfaq përsëri",
   "provider.disconnect.toast.noCredentials.description": "Nuk u gjetën kredenciale të heqshme për {{provider}}.",
   "provider.disconnect.toast.failed.description": "Shkëputja e {{provider}} dështoi.",
   "toast.migration.failed.title": "Migrimi i të dhënave dështoi",

@@ -250,7 +250,6 @@ export const dict = {
   "dialog.project.edit.color.select": "\u2068{{color}}\u2069 رنگ چنو",
   "dialog.project.edit.worktree.startup": "ورک اسپیس اسٹارٹ اپ سکرپٹ",
   "dialog.project.edit.worktree.startup.placeholder": "مثلاً بن انسٹال کرو",
-  "dialog.usageExceeded.dontShowAgain": "دوبارہ نہ وکھاؤ",
 
   "toast.permissions.autoaccept.on.title": "اجازتاں نوں خودکار قبول کرنا",
   "toast.permissions.autoaccept.on.description": "اجازت دی درخواستاں خود بخود منظور ہو جان گیاں",

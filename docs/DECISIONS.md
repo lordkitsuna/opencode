@@ -27,3 +27,11 @@ The SST-generated `packages/app/src/sst-env.d.ts` was also what referenced `vite
 ## TUI kept (2026-12-17)
 
 The first scope dropped the TUI. On review it was kept, together with `opencode run`, the inline "mini" mode and ACP: they are local and the CLI is built around them (`packages/cli` imports `@opencode/tui` from about fifteen files). Cloud features inside the TUI (the Go upsell dialog, usage limits) are removed with the features they belong to, not with the TUI.
+
+## Old session errors stay readable (2026-12-18)
+
+Sessions recorded before the fork may hold the opencode.ai error types `provider.free-limit`, `provider.go-limit`, `provider.budget-limit` and `provider.model-budget-limit`. Session history is durable, so those types stay in the session error schema and old sessions still load. Nothing produces them any more, and the TUI and web timeline show them like any other error: "Error: " and the stored message, with no Go upsell or reset time.
+
+## Usage limits removed rather than adapted (2026-12-18)
+
+The usage-limits feature (route, schema, dialogs, labels) only ever showed an opencode.ai Console workspace's Go allowance and budgets. Local servers have no such budgets, so it was removed whole, not generalised. The TUI prompt footer keeps its generic `limit` layout slot (`packages/tui/src/component/prompt/metadata.tsx`) because its layout tests are built around it; nothing fills it now.

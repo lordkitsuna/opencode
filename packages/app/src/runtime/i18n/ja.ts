@@ -254,7 +254,6 @@ export const dict = {
   "dialog.project.edit.color.select": "{{color}}の色を選択",
   "dialog.project.edit.worktree.startup": "ワークスペース起動スクリプト",
   "dialog.project.edit.worktree.startup.placeholder": "例: bun install",
-  "dialog.usageExceeded.dontShowAgain": "今後表示しない",
 
   "toast.permissions.autoaccept.on.title": "権限を自動承認しています",
   "toast.permissions.autoaccept.on.description": "権限の要求は自動的に承認されます",

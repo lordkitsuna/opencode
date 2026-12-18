@@ -543,7 +543,6 @@ export const dict = {
   "workspace.status.dirty": "Тағироти муттаҳиднашуда дар ин фазои корӣ ошкор карда шуданд.",
   "workspace.delete.confirm": 'Фазои кории "{{name}}" нест карда шавад?',
   "workspace.delete.button": "Нест кардани фазои корӣ",
-  "dialog.usageExceeded.dontShowAgain": "Дигар нишон надиҳед",
   "toast.migration.failed.title": "Интиқоли додаҳо муяссар нашуд",
   "command.session.background": "Ба замина гузаронед",
   "settings.tab.preferences": "Тарҷеҳот",

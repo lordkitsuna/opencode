@@ -541,7 +541,6 @@ export const dict = {
   "workspace.status.dirty": "Bu workspace-de birleşdirilmedik üýtgeşmeler ýüze çykaryldy.",
   "workspace.delete.confirm": '"{{name}}" workspace-i pozmalymy?',
   "workspace.delete.button": "Workspace-i poz",
-  "dialog.usageExceeded.dontShowAgain": "Gaýtadan görkezme",
   "toast.migration.failed.title": "Maglumat göçürmesi başa barmady",
   "command.session.background": "Fona geçiriň",
   "settings.tab.preferences": "Saýlamalar",

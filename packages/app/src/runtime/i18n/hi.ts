@@ -248,7 +248,6 @@ export const dict = {
   "dialog.project.edit.color.select": "{{color}} रंग चुनें",
   "dialog.project.edit.worktree.startup": "वर्कस्पेस स्टार्टअप स्क्रिप्ट",
   "dialog.project.edit.worktree.startup.placeholder": "जैसे: bun install",
-  "dialog.usageExceeded.dontShowAgain": "फिर से न दिखाएँ",
 
   "toast.permissions.autoaccept.on.title": "अनुमतियाँ स्वतः स्वीकार करना",
   "toast.permissions.autoaccept.on.description": "अनुमति अनुरोध स्वचालित रूप से स्वीकृत हो जाएंगे",
