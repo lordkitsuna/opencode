@@ -64,3 +64,8 @@ One "as built" entry per finished step, newest last.
 - Voice through OpenAI, xAI and Google is kept for now and goes with the hosted-provider step.
 - Tests: deleted core 1 (the hosted GPT-Live test). The model-list test now checks that a Console connection leaves GPT-Live unavailable.
 - Separate commit: removed a comment in `packages/client/src/solid/data.ts` that `remove-opencode-account` left behind when it removed the `usageLimits` field it described.
+
+## remove-stats-links (cloud session, 2026-12-18)
+
+- `opencode stats`: removed the `opencode.ai` footer line, and the blank line before it, from the summary card. The command itself is kept (user decision).
+- Tests: no test checked the footer; the summary test now asserts it is gone (it fails on the old code).

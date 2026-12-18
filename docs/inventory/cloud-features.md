@@ -55,6 +55,8 @@ Removed in step `remove-remote-pairing`: the OpenTunnel relay (`remote-tunnel.ts
 
 Removed in step `remove-hosted-voice`: GPT-Live through opencode.ai with an OpenCode Console connection (`packages/core/src/voice.ts`). Voice itself stays for now: it talks to OpenAI, xAI and Google with the server's own keys, so it goes with the hosted providers (section 5).
 
+Removed in step `remove-stats-links`: the `opencode.ai` footer of `opencode stats`.
+
 - Not yet decided: integrations (OAuth connections, `packages/core/src/integration.ts`, `packages/server/src/handlers/integration.ts`). Most of them belong to hosted providers and go with section 5; look at what is left then.
 
 ## 4. Updates and telemetry (steps `remove-updater`, `remove-telemetry`)
