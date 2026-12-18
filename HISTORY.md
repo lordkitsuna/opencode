@@ -56,3 +56,10 @@ One "as built" entry per finished step, newest last.
 - Removed `@opentunnel/client` (and `@opentunnel/protocol`) from `packages/cli/package.json`, `bunfig.toml` and `bun.lock`, edited by hand and checked with `bun install --frozen-lockfile`.
 - Updated the `packages/gui-plugins/README.md` pairing walkthrough (its source blocks are checked by `sdk-docs`) and two stale mentions in `packages/gui-plugins/AGENTS.md`; the pairing stories now show the page with and without main.
 - Tests: deleted with the removed code: cli 7 (remote consent 5, remote service settings 2), gui-plugins 29 (copy machine 6, remote address 3, page machine 17, main command queue 3). The page machine, main machine and dispatch tests were rewritten for the display setting alone; the server's remote-URL test now checks that `/api/info` lists the local address.
+
+## remove-hosted-voice (cloud session, 2026-12-18)
+
+- `packages/core/src/voice.ts`: removed the fallback that started GPT-Live on opencode.ai's hosted endpoint with an OpenCode Console sign-in or key (`x-opencode-org-id`). Voice sessions now start only with the provider's own API key; the GPT-Live error message no longer mentions the Console.
+- `packages/ai/src/experimental/realtime.ts`: the generic `baseURL`/`headers` options stay; their comments no longer name OpenCode's host.
+- Voice through OpenAI, xAI and Google is kept for now and goes with the hosted-provider step.
+- Tests: deleted core 1 (the hosted GPT-Live test). The model-list test now checks that a Console connection leaves GPT-Live unavailable.
