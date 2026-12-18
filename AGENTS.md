@@ -1,6 +1,6 @@
 - After changing the public Protocol or Server `HttpApi`, run `bun run generate` from `packages/client`. Do not edit generated client files directly.
 - Keep runtime dependencies directed from Schema to Core and Protocol, then from Core and Protocol to Server. Client runtime code may depend on Schema and Protocol but never Core or Server; `sdk` composes Client, Core, and Server.
-- This repository does not use Changesets. Do not add `.changeset` files; follow the existing release workflow instead.
+- This repository does not use Changesets. Do not add `.changeset` files. The fork has no release pipeline (see `docs/DECISIONS.md`).
 - This fork's base branch is `local` (upstream v2.2.7). Base branches and worktrees on `origin/local`, target PRs at `local`, and diff against `origin/local`. `dev` is an untouched mirror of upstream for comparisons; never commit to it. See "Fork: local inference only" below.
 
 ## Fork: local inference only
@@ -33,6 +33,8 @@
 | ui          | 620  | 0    | 0    |
 
 The other packages pass with no failures or skips: schema 92, util 140, protocol 14, plugin 37, merman 508, latex 123, patchmark 23, plugin-browser 89, http-recorder 53, httpapi-codegen 103, sdk 39, simulation 48, function 7, nav-menus 11, theme 2, script 6.
+
+Removed since the baseline: `function` (step `remove-deploy-infra`, 7 tests); `bun run check` now runs 27 turbo tasks.
 
 The 8 failures came from a cloud container (root user, no IPv6, git 2.43, UTC), not from the code: server's 3 OpenAI OAuth callback tests fail with `EAFNOSUPPORT` on IPv6 listen; core's 2 `flock` "unwritable lock root" tests can't fail as root; core's 2 git error-message tests and codemode's invalid-Date setter test are inferred to depend on the git version and time zone. Re-check them on a normal machine before treating them as regressions.
 

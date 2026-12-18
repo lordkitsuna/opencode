@@ -15,19 +15,20 @@ means read in the code; "inferred" means concluded from names or comments only.
 | Local providers        | Ollama, LM Studio, vLLM, `local`, plus the generic OpenAI- and Anthropic-compatible protocols so any local server works.                                                                     | `packages/core/src/plugin/provider/{ollama,lmstudio,vllm,local}.ts`, `packages/ai/src/providers/{openai-compatible,openai-compatible-responses,anthropic-compatible}.ts` (verified present) |
 | `webfetch` tool        | Fetches a URL the model names; no vendor service behind it.                                                                                                                                  | `packages/core/src/tool/plugin/webfetch.ts` (verified)                                                                                                                                      |
 
-## 1. Deployment, hosting and repo automation (step `remove-deploy-infra`)
+## 1. Deployment, hosting and repo automation (step `remove-deploy-infra`): removed
 
-| Item                                                                               | Evidence                                                                                                                              |
-| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| SST app on Cloudflare/PlanetScale                                                  | `sst.config.ts:3-30`, `sst-env.d.ts`, `infra/{app,stage,stats,webapp}.ts` (verified)                                                  |
-| Hosted services: website/docs, share tombstone, update metadata, file distribution | `services/README.md` table; `services/{site,share,update,files}` (verified)                                                           |
-| Docs site (Astro Starlight)                                                        | `packages/web` (verified)                                                                                                             |
-| GitHub-app token exchange Worker                                                   | `packages/function/src/api.ts:12-20` (verified)                                                                                       |
-| Stats site and sync Workers                                                        | `packages/stats/README.md` (verified)                                                                                                 |
-| Salesforce metadata for console signups                                            | `salesforce/README.md` (verified)                                                                                                     |
-| VS Code extension                                                                  | `sdks/vscode` (verified; user dropped it)                                                                                             |
-| Deploy, release, triage and bot workflows                                          | `.github/workflows/{deploy*,release*,nightly-beta,triage-*,bot-nix-hashes,check-bot-scope}.yml` (verified by name; contents inferred) |
-| Strobe hosted-preview config                                                       | `strobe.json` (inferred from contents)                                                                                                |
+All removed in step `remove-deploy-infra`:
+
+- SST app on Cloudflare/PlanetScale: `sst.config.ts`, `infra/`, and the generated `sst-env.d.ts` files in every package.
+- Hosted services: `services/{site,share,update,files}` (website and docs, share tombstone, update metadata, file distribution).
+- `packages/web` (Astro docs site), `packages/function` (GitHub-app token exchange Worker), `packages/stats` (stats site and Workers).
+- `salesforce/` (console signup metadata) and `sdks/vscode` (VS Code extension).
+- Upstream's GitHub automation: deploy, release, nightly, triage and bot workflows; the release scripts in `.github/release/` and `script/release.ts`; `.github/nix-hashes/`; `.github/CODEOWNERS`; the site translator agent `.opencode/agent/translator.md`.
+- Root `package.json`: `dev:stats` and `dev:site` scripts, the `services/*` and `packages/stats/*` workspaces, `sst`, and catalog entries nothing uses any more.
+
+Correction to the first inventory: `strobe.json` and `@hona/strobe` are a local benchmark harness, not a hosted service. They stay.
+
+Left for later: `packages/cli/script/schema.ts` generated the config JSON schema that the docs site published under `SchemaURL` (on opencode.ai). It now has no caller; decide in step `remove-opencode-cloud` whether to keep it with a local schema URL.
 
 ## 2. TUI (step `remove-tui`)
 
@@ -61,12 +62,13 @@ without the TUI renderer.
 
 ## 4. Updates and telemetry (step `remove-opencode-cloud`)
 
-| Item                          | Evidence                                                                                                                                                                              |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CLI self-updater              | `packages/cli/src/services/updater.ts:283-284` (`opencode.ai/update/api/...`), `:483-484` (`curl opencode.ai/v2/install`); `packages/cli/src/commands/handlers/upgrade.ts` (verified) |
-| Daily npm plugin update check | `packages/core/src/plugin/update.ts:9` (verified; npm registry, not opencode.ai: decide in that step whether to keep)                                                                 |
-| Desktop updater feed          | `packages/desktop/electron-builder.config.ts:224,243`; `packages/gui-plugins/src/updater/` (verified)                                                                                 |
-| OTLP trace/log export         | `packages/util/src/observability/otlp.ts:30,74-80`, `packages/util/src/observability.ts` (verified; only active when configured, so may be kept as opt-in: decide in that step)       |
+| Item                                                  | Evidence                                                                                                                                                                              |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CLI self-updater                                      | `packages/cli/src/services/updater.ts:283-284` (`opencode.ai/update/api/...`), `:483-484` (`curl opencode.ai/v2/install`); `packages/cli/src/commands/handlers/upgrade.ts` (verified) |
+| Daily npm plugin update check                         | `packages/core/src/plugin/update.ts:9` (verified; npm registry, not opencode.ai: decide in that step whether to keep)                                                                 |
+| Desktop updater feed                                  | `packages/desktop/electron-builder.config.ts:224,243`; `packages/gui-plugins/src/updater/` (verified)                                                                                 |
+| Sentry error reporting in the web app and desktop app | `@sentry/solid` and `@sentry/vite-plugin` in `packages/app/package.json` and `packages/desktop/package.json` (verified by dependency; call sites to find in that step)                |
+| OTLP trace/log export                                 | `packages/util/src/observability/otlp.ts:30,74-80`, `packages/util/src/observability.ts` (verified; only active when configured, so may be kept as opt-in: decide in that step)       |
 
 ## 5. Hosted model providers and catalog (step `local-providers-only`)
 
