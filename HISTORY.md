@@ -69,3 +69,10 @@ One "as built" entry per finished step, newest last.
 
 - `opencode stats`: removed the `opencode.ai` footer line, and the blank line before it, from the summary card. The command itself is kept (user decision).
 - Tests: no test checked the footer; the summary test now asserts it is gone (it fails on the old code).
+
+## remove-mcp-cimd (cloud session, 2026-12-18)
+
+- The user changed the MCP OAuth decision: OAuth stays and only its opencode.ai parts go (`docs/DECISIONS.md`).
+- `packages/core/src/mcp/oauth.ts`: removed CIMD, which sent `https://opencode.ai/oauth/opencode/client.json` as the client id when a server offered it. Logins now use a configured `client_id` or register a client dynamically. The registration metadata keeps `client_name` and drops `client_uri` and `logo_uri` on opencode.ai.
+- A credential made through CIMD keeps refreshing with that client, so nobody is signed out. A new login does not reuse it and registers its own client.
+- Tests: the CIMD test now checks that a server offering CIMD gets a dynamic registration; the registration test checks that the metadata has no homepage or logo; a new test checks that a login does not reuse a CIMD client. All three fail on the old code. core +1.

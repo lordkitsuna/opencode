@@ -42,6 +42,7 @@ Removed since the baseline, by step (tests that went with deleted code):
 - `remove-telemetry`: core 4, util 1, app 1.
 - `remove-remote-pairing`: cli 7, gui-plugins 29. The server's remote-URL test now checks the local address only.
 - `remove-hosted-voice`: core 1.
+- `remove-mcp-cimd`: core +1 (a new test).
 
 The 8 failures came from a cloud container (root user, no IPv6, git 2.43, UTC), not from the code: server's 3 OpenAI OAuth callback tests fail with `EAFNOSUPPORT` on IPv6 listen; core's 2 `flock` "unwritable lock root" tests can't fail as root; core's 2 git error-message tests and codemode's invalid-Date setter test are inferred to depend on the git version and time zone. Re-check them on a normal machine before treating them as regressions.
 
