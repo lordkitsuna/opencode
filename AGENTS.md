@@ -15,7 +15,7 @@
 
 ### Baseline (v2.2.7, before any removal)
 
-`bun run check` passes: 34 turbo tasks, oxlint 550 warnings and 0 errors. Tests per package (pass/fail/skip), run with `bun run test` in each package (`packages/app`: `bun run test:unit`):
+`bun run check` passes: 34 turbo tasks, oxlint 550 warnings and 0 errors. Tests per package (pass/fail/skip), run with `bun run test` in each package (`packages/app`: `bun run test:unit`; also run its `bun run test:browser`, which the counts below leave out):
 
 | Package     | Pass | Fail | Skip |
 | ----------- | ---- | ---- | ---- |

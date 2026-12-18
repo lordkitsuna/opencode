@@ -37,6 +37,7 @@ One "as built" entry per finished step, newest last.
 - `bun.lock` edited by hand because `bun install` cannot save it here (see `docs/DECISIONS.md`); checked with `bun install --frozen-lockfile`.
 - Separate commit: dropped the `astro`/`@astrojs/starlight` overrides that `remove-deploy-infra` left behind.
 - Tests: deleted with the removed code: cli 53 (plus 5 skipped), desktop 46, gui-plugins 76, tui 5, app 1 (the crash-page timeout test). Added cli 15 (plus 1 skipped) in the new installation test. The crash-page machine tests and the TUI global-event test were rewritten for what remains.
+- Separate commit: removed the two `packages/app` storage-migration cases for the deleted What's New stores (`plugin.updater.releaseNotes`, `plugin.updater.seen`). They live in `test-browser/plugin-migrations.test.ts`, which `bun run test:unit` does not run, so the step's checks missed them; `bun run test` in `packages/app` now passes.
 
 ## remove-telemetry (cloud session, 2026-12-18)
 
