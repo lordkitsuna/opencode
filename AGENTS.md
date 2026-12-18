@@ -15,7 +15,7 @@
 
 ### Baseline (v2.2.7, before any removal)
 
-`bun run check` passes: 34 turbo tasks, oxlint 550 warnings and 0 errors. Tests per package (pass/fail/skip), run with `bun run test` in each package (`packages/app`: `bun run test:unit`):
+`bun run check` passes: 34 turbo tasks, oxlint 550 warnings and 0 errors. Tests per package (pass/fail/skip), run with `bun run test` in each package (`packages/app`: `bun run test:unit`; also run its `bun run test:browser`, which the counts below leave out):
 
 | Package     | Pass | Fail | Skip |
 | ----------- | ---- | ---- | ---- |
@@ -38,6 +38,7 @@ Removed since the baseline, by step (tests that went with deleted code):
 
 - `remove-deploy-infra`: `function` (7). `bun run check` now runs 27 turbo tasks.
 - `remove-opencode-account`: core 103, app 26, tui 14, server 3, session-ui 2. oxlint warnings 550 → 524.
+- `remove-updater`: cli 38 net (53 deleted, 15 added; skips 9 → 5), desktop 46, gui-plugins 76, tui 5, app 1. oxlint warnings 524 → 517.
 
 The 8 failures came from a cloud container (root user, no IPv6, git 2.43, UTC), not from the code: server's 3 OpenAI OAuth callback tests fail with `EAFNOSUPPORT` on IPv6 listen; core's 2 `flock` "unwritable lock root" tests can't fail as root; core's 2 git error-message tests and codemode's invalid-Date setter test are inferred to depend on the git version and time zone. Re-check them on a normal machine before treating them as regressions.
 

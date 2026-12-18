@@ -34,17 +34,10 @@ downloads the published dev CLI, `beta` downloads the beta CLI, and `prod`/`late
 `bun dev` is separate from packaging: it uses local renderer/server mode, the dev app identity, and the CLI source by
 default. `bun dev --download-server <version>` instead downloads that CLI version for local development.
 
-## Beta channel
+## Updates
 
-Every push to the `beta` branch publishes OpenCode Beta (`ai.opencode.desktop.beta`) as version `0.0.0-beta-<run>` to
-the `beta` update channel. Beta publishes only the desktop app and `beta.opencode.ai`; the CLI and SDK packages ship
-from `dev`. Install it from `https://opencode.ai/update/api/beta/desktop/opencode/<asset>`, for example
-`opencode-desktop-mac-arm64.dmg` or `opencode-desktop-win-x64.exe`. Installed builds update in place on every platform.
-
-Each beta build compiles in its commit and the `feat`, `fix` and `perf` commits among its newest 200
-(`script/beta-notes.ts`, embedded by `electron.vite.config.ts`; run `bun script/beta-notes.ts` to preview them). After an
-update, the beta app lists the ones after the commit of the build the user saw last in a "What's new in beta" dialog,
-unless release notes are turned off in Settings.
+This fork's desktop app does not update itself: there is no update feed and no "What's new" dialog. Build and install a
+new version yourself.
 
 ## Startup benchmark
 

@@ -59,13 +59,26 @@ Still to remove:
 
 ## 4. Updates and telemetry (steps `remove-updater`, `remove-telemetry`)
 
-| Item                                                  | Evidence                                                                                                                                                                              |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CLI self-updater                                      | `packages/cli/src/services/updater.ts:283-284` (`opencode.ai/update/api/...`), `:483-484` (`curl opencode.ai/v2/install`); `packages/cli/src/commands/handlers/upgrade.ts` (verified) |
-| Daily npm plugin update check                         | `packages/core/src/plugin/update.ts:9` (verified; npm registry, not opencode.ai: decide in that step whether to keep)                                                                 |
-| Desktop updater feed                                  | `packages/desktop/electron-builder.config.ts:224,243`; `packages/gui-plugins/src/updater/` (verified)                                                                                 |
-| Sentry error reporting in the web app and desktop app | `@sentry/solid` and `@sentry/vite-plugin` in `packages/app/package.json` and `packages/desktop/package.json` (verified by dependency; call sites to find in that step)                |
-| OTLP trace/log export                                 | `packages/util/src/observability/otlp.ts:30,74-80`, `packages/util/src/observability.ts` (verified; only active when configured, so may be kept as opt-in: decide in that step)       |
+Removed in step `remove-updater`:
+
+- CLI: the updater service (version checks against opencode.ai, npm, Homebrew and WinGet; installs through the opencode.ai install script and package managers), the `upgrade`/`update` command, and the background check the default command ran every ten minutes. Install-method detection and removal moved to `packages/cli/src/services/installation.ts`, unchanged, for `opencode uninstall`.
+- TUI: the update notice on the home screen, the `/update` dialog, and the "run opencode to use vX" exit message.
+- Server and API: the ephemeral `installation.updated` and `installation.update-available` events and the server hooks that sent them (no production code called them).
+- Desktop: the updater plugin's main side (electron-updater), its window actions, the Updates titlebar pill and the check/install buttons on the crash page, the What's New dialog (it fetched `https://opencode.ai/changelog.json`), the beta notes built from upstream's GitHub history, the release-notes setting, the `@opencode/plugin/gui/updater` contract, the update feeds in `packages/desktop/electron-builder.config.ts` and the `app-update.yml` that `script/pack.ts` wrote, and the `electron-updater` dependency with its patch.
+
+Kept: the web app's own update flow (`packages/gui-plugins/src/updater/web*.ts`). It finds a newer build of the web app that the local server's service worker serves, so it never leaves the machine. Existing configs with `update` or `autoupdate` still load; nothing reads those keys now.
+
+Left over, harmless: `packages/desktop/electron-builder.config.ts` still excludes parts of `ajv`, `js-yaml` and `@zip.js/zip.js` from the package; those rules were written for electron-updater's dependencies and now match little or nothing.
+
+Still to decide or remove:
+
+| Item                                                  | Evidence                                                                                                                                                                                                              |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Daily npm plugin update check                         | `packages/core/src/plugin/update.ts:9` (verified; checks the npm registry for plugins the user installed from npm, not opencode.ai; the user decides whether to keep it)                                              |
+| Sentry error reporting in the web app and desktop app | `@sentry/solid` and `@sentry/vite-plugin` in `packages/app/package.json` and `packages/desktop/package.json`; the crash page's Report button (`packages/app/src/shell/errors/error.tsx`, `sentry.capture`) (verified) |
+| Crash page feedback link                              | `packages/app/src/shell/errors/error.tsx`: `https://opencode.ai/desktop-feedback` (verified)                                                                                                                          |
+| OTLP trace/log export                                 | `packages/util/src/observability/otlp.ts:30,74-80`, `packages/util/src/observability.ts` (verified; only active when configured, so may be kept as opt-in: decide in that step)                                       |
+| Desktop build downloads a published CLI               | `packages/desktop/script/build.ts:9` and `packages/desktop/README.md` ("Build"): without a local `packages/cli/dist`, `dev` downloads upstream's published dev CLI (verified by comment; build time, not runtime)     |
 
 ## 5. Hosted model providers and catalog (step `local-providers-only`)
 

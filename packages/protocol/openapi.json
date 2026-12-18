@@ -10174,8 +10174,6 @@
                     "tui.command.execute",
                     "tui.toast.show",
                     "tui.session.select",
-                    "installation.updated",
-                    "installation.update-available",
                     "vcs.branch.updated",
                     "mcp.status.changed",
                     "mcp.resources.changed"
@@ -10283,8 +10281,6 @@
                           "tui.command.execute",
                           "tui.toast.show",
                           "tui.session.select",
-                          "installation.updated",
-                          "installation.update-available",
                           "vcs.branch.updated",
                           "mcp.status.changed",
                           "mcp.resources.changed"
@@ -25329,12 +25325,6 @@
             "$ref": "#/components/schemas/tui.session.select"
           },
           {
-            "$ref": "#/components/schemas/installation.updated"
-          },
-          {
-            "$ref": "#/components/schemas/installation.update-available"
-          },
-          {
             "$ref": "#/components/schemas/vcs.branch.updated"
           },
           {
@@ -26194,72 +26184,6 @@
               }
             },
             "required": ["id", "sessionID", "answer"],
-            "additionalProperties": false
-          }
-        },
-        "required": ["id", "created", "type", "data"],
-        "additionalProperties": false
-      },
-      "installation.update-available": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "$ref": "#/components/schemas/Event.ID"
-          },
-          "created": {
-            "type": "number"
-          },
-          "metadata": {
-            "type": "object"
-          },
-          "type": {
-            "type": "string",
-            "enum": ["installation.update-available"]
-          },
-          "location": {
-            "$ref": "#/components/schemas/Location.Ref"
-          },
-          "data": {
-            "type": "object",
-            "properties": {
-              "version": {
-                "type": "string"
-              }
-            },
-            "required": ["version"],
-            "additionalProperties": false
-          }
-        },
-        "required": ["id", "created", "type", "data"],
-        "additionalProperties": false
-      },
-      "installation.updated": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "$ref": "#/components/schemas/Event.ID"
-          },
-          "created": {
-            "type": "number"
-          },
-          "metadata": {
-            "type": "object"
-          },
-          "type": {
-            "type": "string",
-            "enum": ["installation.updated"]
-          },
-          "location": {
-            "$ref": "#/components/schemas/Location.Ref"
-          },
-          "data": {
-            "type": "object",
-            "properties": {
-              "version": {
-                "type": "string"
-              }
-            },
-            "required": ["version"],
             "additionalProperties": false
           }
         },

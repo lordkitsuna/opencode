@@ -35,13 +35,13 @@ function vcs(branch: string): OpenCodeEvent {
   }
 }
 
-function update(version: string): OpenCodeEvent {
+function promptAppend(text: string): OpenCodeEvent {
   return {
-    id: `evt_update_${version}`,
+    id: `evt_prompt_${text}`,
     created: 0,
-    type: "installation.update-available",
+    type: "tui.prompt.append",
     data: {
-      version,
+      text,
     },
   }
 }
@@ -163,11 +163,11 @@ describe("useEvent", () => {
     const { app, emit, seen } = await mount()
 
     try {
-      emit(event(update("1.2.3"), { directory: "global" }))
+      emit(event(promptAppend("hello"), { directory: "global" }))
 
       await wait(() => seen.length === 1)
 
-      expect(seen).toEqual([event(update("1.2.3"), { directory: "global" })])
+      expect(seen).toEqual([event(promptAppend("hello"), { directory: "global" })])
     } finally {
       app.renderer.destroy()
     }
