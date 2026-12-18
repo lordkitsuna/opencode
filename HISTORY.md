@@ -16,3 +16,4 @@ One "as built" entry per finished step, newest last.
 - `packages/app/src/env.d.ts` now references `vite/client` itself; the deleted SST file used to provide it.
 - Kept `strobe.json` and `@hona/strobe`: they are a local benchmark harness, not a hosted service (the first inventory had this wrong).
 - `bun run check` and all package tests match the baseline; `function`'s 7 tests are gone with the package.
+- Scope change recorded in the same PR: the TUI, `run`, mini mode and ACP are kept, so the planned `remove-tui` step was dropped. The opencode.ai work is split into several PRs (see `PROGRESS.md`).

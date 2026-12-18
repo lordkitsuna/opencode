@@ -7,13 +7,14 @@ means read in the code; "inferred" means concluded from names or comments only.
 
 ## Kept on purpose
 
-| Area                   | Why                                                                                                                                                                                          | Evidence                                                                                                                                                                                    |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Foreground subagents   | The reason for basing on 2.2.7: the subagent tool blocks until the child finishes unless `background: true` is passed. Removed upstream in v2.3.0 (upstream PR 63382, upstream issue 64073). | `packages/core/src/tool/plugin/subagent.ts:44-61`, `:200-243` (verified)                                                                                                                    |
-| Desktop app (Electron) | User choice. It ships the CLI binary as a sidecar and runs `opencode serve`, so `packages/cli` stays as the server entry.                                                                    | `packages/desktop/electron-builder.config.ts:104-110`, `packages/desktop/src/main/service/background-service.ts:69` (verified)                                                              |
-| Web GUI                | User choice: `packages/app`, `packages/ui`, `packages/session-ui`, `packages/gui-plugins`. Only its hosted deployment goes.                                                                  | `sst.config.ts` deploys `packages/app` as `beta.opencode.ai` (verified)                                                                                                                     |
-| Local providers        | Ollama, LM Studio, vLLM, `local`, plus the generic OpenAI- and Anthropic-compatible protocols so any local server works.                                                                     | `packages/core/src/plugin/provider/{ollama,lmstudio,vllm,local}.ts`, `packages/ai/src/providers/{openai-compatible,openai-compatible-responses,anthropic-compatible}.ts` (verified present) |
-| `webfetch` tool        | Fetches a URL the model names; no vendor service behind it.                                                                                                                                  | `packages/core/src/tool/plugin/webfetch.ts` (verified)                                                                                                                                      |
+| Area                       | Why                                                                                                                                                                                          | Evidence                                                                                                                                                                                    |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Foreground subagents       | The reason for basing on 2.2.7: the subagent tool blocks until the child finishes unless `background: true` is passed. Removed upstream in v2.3.0 (upstream PR 63382, upstream issue 64073). | `packages/core/src/tool/plugin/subagent.ts:44-61`, `:200-243` (verified)                                                                                                                    |
+| Desktop app (Electron)     | User choice. It ships the CLI binary as a sidecar and runs `opencode serve`, so `packages/cli` stays as the server entry.                                                                    | `packages/desktop/electron-builder.config.ts:104-110`, `packages/desktop/src/main/service/background-service.ts:69` (verified)                                                              |
+| Web GUI                    | User choice: `packages/app`, `packages/ui`, `packages/session-ui`, `packages/gui-plugins`. Only its hosted deployment goes.                                                                  | `sst.config.ts` deploys `packages/app` as `beta.opencode.ai` (verified)                                                                                                                     |
+| TUI, `run`, mini mode, ACP | Kept on review; local, and the CLI is built around them.                                                                                                                                     | `packages/tui`, `packages/cli/src/{run,acp}/`, `packages/cli/src/mini.ts` (verified)                                                                                                        |
+| Local providers            | Ollama, LM Studio, vLLM, `local`, plus the generic OpenAI- and Anthropic-compatible protocols so any local server works.                                                                     | `packages/core/src/plugin/provider/{ollama,lmstudio,vllm,local}.ts`, `packages/ai/src/providers/{openai-compatible,openai-compatible-responses,anthropic-compatible}.ts` (verified present) |
+| `webfetch` tool            | Fetches a URL the model names; no vendor service behind it.                                                                                                                                  | `packages/core/src/tool/plugin/webfetch.ts` (verified)                                                                                                                                      |
 
 ## 1. Deployment, hosting and repo automation (step `remove-deploy-infra`): removed
 
@@ -28,23 +29,13 @@ All removed in step `remove-deploy-infra`:
 
 Correction to the first inventory: `strobe.json` and `@hona/strobe` are a local benchmark harness, not a hosted service. They stay.
 
-Left for later: `packages/cli/script/schema.ts` generated the config JSON schema that the docs site published under `SchemaURL` (on opencode.ai). It now has no caller; decide in step `remove-opencode-cloud` whether to keep it with a local schema URL.
+Left for later: `packages/cli/script/schema.ts` generated the config JSON schema that the docs site published under `SchemaURL` (on opencode.ai). It now has no caller; decide with the section 3 leftovers whether to keep it with a local schema URL.
 
-## 2. TUI (step `remove-tui`)
+## 2. TUI: kept
 
-User dropped the terminal UI. The CLI imports it in several places, so the CLI
-has to be carved, not just the package deleted (verified):
+The first inventory planned a `remove-tui` step. The TUI, `opencode run`, the inline "mini" mode and ACP are kept instead (see `docs/DECISIONS.md`, "TUI kept"). The cloud features inside the TUI are listed in the sections below with the feature they belong to.
 
-- `packages/cli/src/commands/handlers/default.ts:3` (`run` from `@opencode/tui`: the default command starts the TUI)
-- `packages/cli/src/commands/handlers/mini.ts`, `packages/cli/src/run/{run,noninteractive}.ts`
-- `packages/cli/src/acp/tool.ts:4`, `packages/cli/src/commands/handlers/plugin/list.ts:14`, `packages/cli/src/commands/handlers/auth/form.ts:4`
-- `packages/cli/src/services/update-preflight.tsx:7-9`, `packages/cli/src/config/migrate.ts:3`
-- `packages/cli/dev/vite.ts`, `packages/cli/test/import-boundaries.test.ts`
-
-Open question for that step: whether `opencode run` (non-interactive) is kept
-without the TUI renderer.
-
-## 3. opencode.ai account and services (step `remove-opencode-cloud`)
+## 3. opencode.ai account and services (steps `remove-opencode-account`, `remove-remote-pairing`, then item by item)
 
 | Item                                            | Evidence                                                                                                                                        |
 | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -52,7 +43,7 @@ without the TUI renderer.
 | opencode provider (Zen/Go), its auth and org    | `packages/core/src/plugin/provider/opencode.ts:49-53`, `packages/ai/src/providers/opencode*` (verified)                                         |
 | Server-side "watches"                           | `packages/core/src/plugin/provider/opencode-watches.ts` (verified)                                                                              |
 | Usage limits / budgets from the console         | `packages/core/src/usage-limits.ts` (`GET /api/policies/current-budgets`), `packages/tui/src/util/usage-limits.ts` (verified)                   |
-| Go upsell dialog                                | `packages/tui/src/component/dialog-go-upsell.tsx` (verified; goes with the TUI)                                                                 |
+| Go upsell dialog                                | `packages/tui/src/component/dialog-go-upsell.tsx`, `packages/app/src/providers/connect/go-upsell-hero*.ts(x)` (verified)                        |
 | Hosted voice via opencode inference             | `packages/core/src/voice.ts:137` (verified)                                                                                                     |
 | MCP OAuth client metadata hosted on opencode.ai | `packages/core/src/mcp/oauth.ts:34`, `:228-229` (verified). Remote MCP OAuth as a whole is a separate decision.                                 |
 | Remote pairing through OpenTunnel               | `packages/cli/src/services/remote-tunnel.ts:3-70`, `packages/cli/src/commands/handlers/pair.ts`, `packages/gui-plugins/src/pairing/` (verified) |
@@ -60,7 +51,7 @@ without the TUI renderer.
 | Managed policy / `.well-known` remote config    | `packages/core/src/managed-policy.ts`, `packages/core/src/wellknown.ts` (inferred: organisation policy from connected accounts)                 |
 | Integrations (OAuth connections)                | `packages/core/src/integration.ts`, `packages/server/src/handlers/integration.ts` (inferred)                                                    |
 
-## 4. Updates and telemetry (step `remove-opencode-cloud`)
+## 4. Updates and telemetry (steps `remove-updater`, `remove-telemetry`)
 
 | Item                                                  | Evidence                                                                                                                                                                              |
 | ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

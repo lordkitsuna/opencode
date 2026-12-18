@@ -13,8 +13,8 @@ v2.2.7 is the last upstream release whose subagent tool blocks until the child f
 ## Scope of "local inference only" (2026-12-17)
 
 - Providers kept: Ollama, LM Studio, vLLM, `local`, and the generic OpenAI- and Anthropic-compatible protocols, so any local server can be used. Every hosted vendor, its login and OAuth flow go.
-- Frontends kept: the Electron desktop app and the web GUI. The desktop app bundles the CLI binary and runs `opencode serve` (`packages/desktop/electron-builder.config.ts:104-110`, `packages/desktop/src/main/service/background-service.ts:69`), so `packages/cli` stays as the server entry even though the TUI goes.
-- Dropped: TUI, VS Code extension, opencode.ai account, Zen/Go, usage limits, pairing tunnel, updater, hosting and deployment.
+- Frontends kept: the TUI, the CLI (including `run`, the inline "mini" mode and ACP), the Electron desktop app and the web GUI. The desktop app bundles the CLI binary and runs `opencode serve` (`packages/desktop/electron-builder.config.ts:104-110`, `packages/desktop/src/main/service/background-service.ts:69`), so `packages/cli` is also the server entry for the desktop app.
+- Dropped: VS Code extension, opencode.ai account, Zen/Go, usage limits, pairing tunnel, updater, hosting and deployment.
 
 ## No release pipeline (2026-12-17)
 
@@ -24,6 +24,6 @@ Upstream's release workflows and `.github/release/` scripts published to upstrea
 
 The SST-generated `packages/app/src/sst-env.d.ts` was also what referenced `vite/client` for the web app, so deleting it broke `import.meta.glob` and CSS imports in typecheck. `packages/app/src/env.d.ts` now carries the reference.
 
-## Gotcha: TUI is imported by the CLI
+## TUI kept (2026-12-17)
 
-`packages/cli` imports `@opencode/tui` from about ten files, including the default command (`packages/cli/src/commands/handlers/default.ts:3`). Removing the TUI means carving those imports out of the CLI, not just deleting `packages/tui`. See section 2 of `docs/inventory/cloud-features.md`.
+The first scope dropped the TUI. On review it was kept, together with `opencode run`, the inline "mini" mode and ACP: they are local and the CLI is built around them (`packages/cli` imports `@opencode/tui` from about fifteen files). Cloud features inside the TUI (the Go upsell dialog, usage limits) are removed with the features they belong to, not with the TUI.

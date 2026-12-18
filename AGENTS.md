@@ -6,7 +6,7 @@
 ## Fork: local inference only
 
 - This is `lordkitsuna/opencode`, a fork of upstream v2.2.7 (`fedc6f208a`), chosen because it is the last version whose subagent tool runs in the foreground by default (`packages/core/src/tool/plugin/subagent.ts`; removed upstream in v2.3.0). Keep that behaviour.
-- Goal: remove every cloud feature so the fork runs against local inference only. Kept: the desktop app (Electron, with the CLI as its `serve` sidecar), the web GUI, and local providers (Ollama, LM Studio, vLLM, `local`, and the generic OpenAI- and Anthropic-compatible protocols). Dropped: the TUI, the VS Code extension, hosted providers, opencode.ai services, hosting and deployment.
+- Goal: remove every cloud feature so the fork runs against local inference only. Kept: the TUI, the CLI (including `run`, the inline "mini" mode and ACP), the desktop app (Electron, with the CLI as its `serve` sidecar), the web GUI, and local providers (Ollama, LM Studio, vLLM, `local`, and the generic OpenAI- and Anthropic-compatible protocols). Dropped: the VS Code extension, hosted providers, opencode.ai services, hosting and deployment.
 - `docs/inventory/cloud-features.md` lists what is being removed, with evidence and the step that removes it. Update it in the same commit as each removal. Lasting decisions and gotchas go in `docs/DECISIONS.md`.
 - `PROGRESS.md` (State and Next) says where the work stands; `HISTORY.md` has one entry per finished step. Search `HISTORY.md` rather than reading it in full.
 - Never open, comment on or push to upstream. Refer to upstream issues and PRs by number in plain text ("upstream issue 64073"), not as links or `owner/repo#N`.
