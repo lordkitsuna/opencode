@@ -53,6 +53,8 @@ Decided by the user (2026-12-18):
 
 Removed in step `remove-remote-pairing`: the OpenTunnel relay (`remote-tunnel.ts`, the server's remote URLs, the service's `remote` setting and `opencode pair --remote`), the `@opentunnel/client` dependency, and the desktop pairing dialog with its remote-access switch (`packages/gui-plugins/src/pairing/`: `remote.ts`, `copy-machine.ts`, the dialog in `page.tsx`, and the service commands in `main.ts`). The desktop page keeps "Keep screen active" and points at `opencode pair`.
 
+Removed in step `remove-hosted-voice`: GPT-Live through opencode.ai with an OpenCode Console connection (`packages/core/src/voice.ts`). Voice itself stays for now: it talks to OpenAI, xAI and Google with the server's own keys, so it goes with the hosted providers (section 5).
+
 - Not yet decided: integrations (OAuth connections, `packages/core/src/integration.ts`, `packages/server/src/handlers/integration.ts`). Most of them belong to hosted providers and go with section 5; look at what is left then.
 
 ## 4. Updates and telemetry (steps `remove-updater`, `remove-telemetry`)
