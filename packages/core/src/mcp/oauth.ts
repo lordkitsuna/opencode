@@ -30,8 +30,11 @@ import { OauthCallbackPage } from "../oauth/page.js"
 import type { Integration } from "../integration.js"
 import { ErrorSummary } from "../util/error-summary.js"
 
-/** Client ID Metadata Document: servers that support CIMD accept this URL as the client_id without registration. */
-export const CLIENT_METADATA_URL = "https://opencode.ai/oauth/opencode/client.json"
+/**
+ * The client metadata document on opencode.ai that earlier builds sent as their client_id (CIMD). This build registers
+ * its own client instead; a credential that holds this client still refreshes with it.
+ */
+const FORMER_CLIENT_METADATA_URL = "https://opencode.ai/oauth/opencode/client.json"
 
 // Refresh tokens rotate, so concurrent refreshes of the same token share one request or the second gets invalid_grant.
 const refreshes = new Map<string, ReturnType<FetchLike>>()
@@ -183,7 +186,6 @@ interface Options {
     readonly state: string
     readonly open: (url: URL) => void | Promise<void>
   }
-  readonly clientMetadataUrl?: string
   readonly discovery?: OAuthDiscoveryState
   readonly invalidate?: OAuthClientProvider["invalidateCredentials"]
 }
@@ -220,13 +222,10 @@ const provider = (options: Options): OAuthClientProvider => {
       if (canonical.origin === identity.origin && canonical.pathname === identity.pathname) return identity
       return canonical
     },
-    ...(options.clientMetadataUrl ? { clientMetadataUrl: options.clientMetadataUrl } : {}),
     ...(redirect ? { state: () => redirect.state } : {}),
     clientMetadata: {
       redirect_uris: [redirectUrl],
       client_name: "opencode",
-      client_uri: "https://opencode.ai",
-      logo_uri: "https://opencode.ai/web-app-manifest-512x512.png",
       grant_types: ["authorization_code", "refresh_token"],
       response_types: ["code"],
       token_endpoint_auth_method: client?.client_secret ? "client_secret_post" : "none",
@@ -452,11 +451,13 @@ export const authorize = (input: {
     yield* Effect.logInfo("mcp oauth authorization started", fields)
     const oauth = input.config.oauth || undefined
     const store = memoryStore()
-    // Reuse the client registered by an earlier login; the SDK discards it if the issuer changed.
+    // Reuse the client registered by an earlier login; the SDK discards it if the issuer changed. A login through
+    // opencode.ai's client metadata document registers a client of its own this time.
     const previous = (yield* credentials.list(input.integrationID)).at(-1)?.value
     if (previous?.type === "oauth") {
       const client = clientFromCredential(previous)
-      if (client) yield* Effect.promise(() => store.saveClientInformation(client))
+      if (client && client.client_id !== FORMER_CLIENT_METADATA_URL)
+        yield* Effect.promise(() => store.saveClientInformation(client))
     }
     const code = yield* Deferred.make<{ code: string; iss: string | undefined; response?: ServerResponse }, Error>()
     const redirect = oauth?.redirect_uri ? new URL(oauth.redirect_uri) : undefined
@@ -535,22 +536,16 @@ export const authorize = (input: {
       Effect.orElseSucceed(() => ({ resourceMetadataUrl: undefined, scope: undefined })),
     )
     const resourceMetadataUrl = challenge.resourceMetadataUrl
-    // CIMD needs the server to advertise it and accept public clients, and our published document only
-    // lists the loopback redirect; a configured client_id always wins.
+    // A configured client_id wins; otherwise the login registers a client dynamically.
     const discovery = yield* Effect.tryPromise({
       try: async () =>
         (await configuredDiscovery({ config: input.config, fetchFn })) ??
         discoverOAuthServerInfo(input.config.url, { resourceMetadataUrl, fetchFn }),
       catch: (error) => (error instanceof Error ? error : new Error(String(error))),
     })
-    const cimd =
-      !oauth?.client_id &&
-      !oauth?.redirect_uri &&
-      discovery.authorizationServerMetadata?.client_id_metadata_document_supported === true &&
-      (discovery.authorizationServerMetadata.token_endpoint_auth_methods_supported?.includes("none") ?? false)
     yield* Effect.logInfo("mcp oauth client registration selected", {
       ...fields,
-      registration: oauth?.client_id ? "static" : cimd ? "cimd" : "dcr",
+      registration: oauth?.client_id ? "static" : "dcr",
     })
 
     let authorizationUrl: URL | undefined
@@ -558,7 +553,6 @@ export const authorize = (input: {
       config: input.config,
       store,
       fetch: fetchFn,
-      clientMetadataUrl: cimd ? CLIENT_METADATA_URL : undefined,
       discovery: { ...discovery, resourceMetadataUrl: resourceMetadataUrl?.toString() },
       redirect: {
         url: oauth?.redirect_uri ?? `http://127.0.0.1:${port}${redirectPath}`,
