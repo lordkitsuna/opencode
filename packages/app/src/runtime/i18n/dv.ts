@@ -265,12 +265,8 @@ export const dict = {
   "error.page.description.localServerStartup": "ލޯކަލް ސަރވަރ ސްޓާޓް ކުރަމުން ދިޔައިރު ގޯހެއް ދިމާވިއެވެ.",
   "error.page.details.label": "އެރަރ ޑީޓެއިލްސް",
   "error.page.action.restart": "އަލުން ފަށާށެވެ",
-  "error.page.action.report": "ރިޕޯޓް އެރަރ",
-  "error.page.action.reported": "އެރަރ ރިޕޯޓް ކުރެވިއްޖެއެވެ",
   "error.page.action.exportLogs": "އެކްސްޕޯޓް ލޮގްސް",
   "error.page.circular": "[ސާކިއުލާ]",
-  "error.page.report.prefix": "މި އެރަރ OpenCode ޓީމަށް ރިޕޯޓް ކުރައްވާށެވެ",
-  "error.page.report.discord": "Discord ގައި",
   "error.page.version": "ވަރޝަން: \u2068{{version}}\u2069",
   "error.dev.rootNotFound":
     "ރޫޓް އެލިމެންޓް ނުފެނެއެވެ. ތިބާގެ index.html އަށް އެޑް ކުރަން ހަނދާން ނެތުނީ ހެއްޔެވެ؟ ނުވަތަ id އެޓްރިބިއުޓް ގޯސްކޮށް އިމްތިހާނު ވެދާނެ ހެއްޔެވެ؟",

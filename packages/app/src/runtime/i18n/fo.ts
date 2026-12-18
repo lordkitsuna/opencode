@@ -260,12 +260,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Ein feilur hendi meðan tú byrjaði lokala ambætaran.",
   "error.page.details.label": "Feilsmálutir",
   "error.page.action.restart": "Endurbyrja",
-  "error.page.action.report": "Melda feil",
-  "error.page.action.reported": "Feilur fráboðaður",
   "error.page.action.exportLogs": "Útflyt loggar",
   "error.page.circular": "[Rundskriv]",
-  "error.page.report.prefix": "Vinarliga melda hendan feilin til OpenCode toymið",
-  "error.page.report.discord": "á Discord",
   "error.page.version": "Útgáva: {{version}}",
   "error.dev.rootNotFound":
     "Rótarevni ikki funnið. Gloymdi tú at leggja tað til títt index.html? Ella kanska fekk id eginleikin skeivt stavað?",

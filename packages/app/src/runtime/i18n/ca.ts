@@ -260,12 +260,8 @@ export const dict = {
   "error.page.description.localServerStartup": "S'ha produït un error en iniciar el servidor local.",
   "error.page.details.label": "Detalls de l'error",
   "error.page.action.restart": "Reinicieu",
-  "error.page.action.report": "Informa d'un error",
-  "error.page.action.reported": "S'ha informat d'un error",
   "error.page.action.exportLogs": "Exporta registres",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "Informeu aquest error a l'equip OpenCode.",
-  "error.page.report.discord": "a Discord",
   "error.page.version": "Versió: {{version}}",
   "error.dev.rootNotFound":
     "No s'ha trobat l'element arrel. T'has oblidat d'afegir-lo al teu index.html? O potser l'atribut id s'ha escrit malament?",

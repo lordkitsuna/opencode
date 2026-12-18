@@ -273,12 +273,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Hiba történt a helyi szerver indításakor.",
   "error.page.details.label": "Hiba részletei",
   "error.page.action.restart": "Indítsa újra",
-  "error.page.action.report": "Jelentés hiba",
-  "error.page.action.reported": "Hiba jelentve",
   "error.page.action.exportLogs": "Naplók exportálása",
   "error.page.circular": "[Kör alakú]",
-  "error.page.report.prefix": "Kérjük, jelentse ezt a hibát a OpenCode csapatának",
-  "error.page.report.discord": "a Discord-n",
   "error.page.version": "Kivitel: {{version}}",
   "error.dev.rootNotFound":
     "A gyökérelem nem található. Elfelejtette hozzáadni az index.html-hez? Vagy lehet, hogy az id attribútumot rosszul írták?",

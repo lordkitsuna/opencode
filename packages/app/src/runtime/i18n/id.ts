@@ -307,12 +307,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Terjadi kesalahan saat memulai server lokal.",
   "error.page.details.label": "Detail Kesalahan",
   "error.page.action.restart": "Mulai Ulang",
-  "error.page.action.report": "Laporkan Kesalahan",
-  "error.page.action.reported": "Kesalahan Dilaporkan",
   "error.page.action.exportLogs": "Ekspor Log",
   "error.page.circular": "[Sirkular]",
-  "error.page.report.prefix": "Harap laporkan kesalahan ini ke tim OpenCode",
-  "error.page.report.discord": "di Discord",
   "error.page.version": "Versi: {{version}}",
 
   "error.dev.rootNotFound":

@@ -323,12 +323,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Під час запуску локального сервера сталася помилка.",
   "error.page.details.label": "Деталі помилки",
   "error.page.action.restart": "Перезапустити",
-  "error.page.action.report": "Повідомити про помилку",
-  "error.page.action.reported": "Про помилку повідомлено",
   "error.page.action.exportLogs": "Експортувати журнали",
   "error.page.circular": "[Циклічне]",
-  "error.page.report.prefix": "Будь ласка, повідомте про цю помилку команді OpenCode",
-  "error.page.report.discord": "у Discord",
   "error.page.version": "Версія: {{version}}",
 
   "error.dev.rootNotFound":

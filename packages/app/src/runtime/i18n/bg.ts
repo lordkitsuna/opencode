@@ -261,12 +261,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Възникна грешка при стартиране на локалния сървър.",
   "error.page.details.label": "Подробности за грешката",
   "error.page.action.restart": "Рестартирайте",
-  "error.page.action.report": "Докладване за грешка",
-  "error.page.action.reported": "Съобщава се за грешка",
   "error.page.action.exportLogs": "Експортиране на регистрационни файлове",
   "error.page.circular": "[Кръгло]",
-  "error.page.report.prefix": "Моля, докладвайте тази грешка на екипа на OpenCode",
-  "error.page.report.discord": "на Discord",
   "error.page.version": "Версия: {{version}}",
   "error.dev.rootNotFound":
     "Основният елемент не е намерен. Забравихте ли да го добавите към вашия index.html? Или може би атрибутът id е изписан неправилно?",

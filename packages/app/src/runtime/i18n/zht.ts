@@ -302,11 +302,7 @@ export const dict = {
   "error.page.description.localServerStartup": "啟動本機伺服器時發生錯誤。",
   "error.page.details.label": "錯誤詳情",
   "error.page.action.restart": "重新啟動",
-  "error.page.action.report": "回報錯誤",
-  "error.page.action.reported": "已回報錯誤",
   "error.page.action.exportLogs": "匯出記錄檔",
-  "error.page.report.prefix": "請將此錯誤回報給 OpenCode 團隊",
-  "error.page.report.discord": "在 Discord 上",
   "error.page.version": "版本: {{version}}",
 
   "error.dev.rootNotFound": "找不到根元素。你是不是忘了把它新增到 index.html？或者 id 屬性拼錯了？",

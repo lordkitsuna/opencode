@@ -261,12 +261,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Ndodhi një gabim gjatë nisjes së serverit lokal.",
   "error.page.details.label": "Detajet e gabimit",
   "error.page.action.restart": "Rinis",
-  "error.page.action.report": "Raportoni një gabim",
-  "error.page.action.reported": "Gabim i raportuar",
   "error.page.action.exportLogs": "Eksporto regjistrat",
   "error.page.circular": "[Rrethore]",
-  "error.page.report.prefix": "Ju lutemi raportoni këtë gabim te ekipi i OpenCode",
-  "error.page.report.discord": "mbi Mosmarrëveshjen",
   "error.page.version": "Versioni: {{version}}",
   "error.dev.rootNotFound":
     "Elementi rrënjë nuk u gjet. A keni harruar ta shtoni atë në index.html tuaj? Apo ndoshta atributi id është shkruar gabim?",

@@ -264,11 +264,7 @@ export const dict = {
   "error.page.description.localServerStartup": "Wystąpił błąd podczas uruchamiania serwera lokalnego.",
   "error.page.details.label": "Szczegóły błędu",
   "error.page.action.restart": "Uruchom ponownie",
-  "error.page.action.report": "Zgłoś błąd",
-  "error.page.action.reported": "Błąd zgłoszony",
   "error.page.action.exportLogs": "Eksportuj dzienniki",
-  "error.page.report.prefix": "Proszę zgłosić ten błąd do zespołu OpenCode",
-  "error.page.report.discord": "na Discordzie",
   "error.page.version": "Wersja: {{version}}",
   "error.dev.rootNotFound":
     "Nie znaleziono elementu głównego. Czy zapomniałeś dodać go do swojego index.html? A może atrybut id został błędnie wpisany?",

@@ -260,12 +260,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Kohaliku serveri käivitamisel ilmnes viga.",
   "error.page.details.label": "Vea üksikasjad",
   "error.page.action.restart": "Taaskäivitage",
-  "error.page.action.report": "Teata veast",
-  "error.page.action.reported": "Teatatud viga",
   "error.page.action.exportLogs": "Ekspordi logid",
   "error.page.circular": "[Ringkiri]",
-  "error.page.report.prefix": "Teatage sellest veast OpenCode meeskonnale",
-  "error.page.report.discord": "kuupäeval Discord",
   "error.page.version": "Versioon: {{version}}",
   "error.dev.rootNotFound":
     "Juurelementi ei leitud. Kas unustasite selle lisada oma loendisse index.html? Või äkki on id-atribuut valesti kirjutatud?",

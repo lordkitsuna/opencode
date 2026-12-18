@@ -286,12 +286,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Med zagonom lokalnega strežnika je prišlo do napake.",
   "error.page.details.label": "Podrobnosti o napaki",
   "error.page.action.restart": "Znova zaženite",
-  "error.page.action.report": "Prijavi napako",
-  "error.page.action.reported": "Prijavljena napaka",
   "error.page.action.exportLogs": "Izvozi dnevnike",
   "error.page.circular": "[Okrožnica]",
-  "error.page.report.prefix": "Prosimo, prijavite to napako ekipi OpenCode",
-  "error.page.report.discord": "na Discordu",
   "error.page.version": "Različica: {{version}}",
   "error.dev.rootNotFound":
     "Korenski element ni bil najden. Ste ga pozabili dodati v svoj index.html? Ali pa je morda atribut id narobe črkovan?",

@@ -261,12 +261,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Ҳангоми оғоз кардани сервери маҳаллӣ хатогӣ рӯй дод.",
   "error.page.details.label": "Тафсилоти хато",
   "error.page.action.restart": "Оғози дубора",
-  "error.page.action.report": "Гузориши хато",
-  "error.page.action.reported": "Хатогӣ гузориш дода шуд",
   "error.page.action.exportLogs": "Содироти гузоришҳо",
   "error.page.circular": "[Даврача]",
-  "error.page.report.prefix": "Лутфан дар бораи ин хато ба дастаи OpenCode хабар диҳед",
-  "error.page.report.discord": "дар Discord",
   "error.page.version": "Версия: {{version}}",
   "error.dev.rootNotFound":
     "Элементи решавӣ ёфт нашуд. Оё шумо онро ба index.html илова карданро фаромӯш кардаед? Ё шояд атрибути id хато навишта шудааст?",

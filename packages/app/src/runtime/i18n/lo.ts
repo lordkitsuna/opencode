@@ -269,12 +269,8 @@ export const dict = {
   "error.page.description.localServerStartup": "ເກີດຄວາມຜິດພາດຂຶ້ນໃນຂະນະທີ່ເລີ່ມເຊີບເວີທ້ອງຖິ່ນ.",
   "error.page.details.label": "ລາຍລະອຽດຂໍ້ຜິດພາດ",
   "error.page.action.restart": "ຣີສະຕາດ",
-  "error.page.action.report": "ລາຍງານຄວາມຜິດພາດ",
-  "error.page.action.reported": "ລາຍງານຂໍ້ຜິດພາດ",
   "error.page.action.exportLogs": "ບັນທຶກການສົ່ງອອກ",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "ກະລຸນາລາຍງານຄວາມຜິດພາດນີ້ໃຫ້ທີມງານ OpenCode",
-  "error.page.report.discord": "ໃນ Discord",
   "error.page.version": "ລຸ້ນ: {{version}}",
   "error.dev.rootNotFound":
     "ບໍ່ພົບອົງປະກອບຮາກ. ທ່ານລືມເພີ່ມມັນໃສ່ index.html ຂອງທ່ານບໍ? ຫຼືບາງທີຄຸນສົມບັດ id ມີການສະກົດຜິດ?",

@@ -272,12 +272,8 @@ export const dict = {
   "error.page.description.localServerStartup": "ཉེ་གནས་སར་བར་ འགོ་བཙུགས་པའི་སྐབས་ འཛོལ་བ་ཅིག་བྱུང་ནུག།",
   "error.page.details.label": "འཛོལ་བའི་ཁ་གསལ།",
   "error.page.action.restart": "ལོག་འགོ་བཙུགས།",
-  "error.page.action.report": "འཛོལ་བ་སྙན་ཞུ།",
-  "error.page.action.reported": "འཛོལ་བ་སྙན་ཞུ་འབད་ཡོདཔ།",
   "error.page.action.exportLogs": "ཕྱིར་འདྲེན་དྲན་དེབ་ཚུ།",
   "error.page.circular": "[སྒོར་ཐིག་] .",
-  "error.page.report.prefix": "འཛོལ་བ་འདི་OpenCodeསྡེ་ཚན་ལུ་སྙན་ཞུ་འབད་གནང་།",
-  "error.page.report.discord": "on Discordལུ།",
   "error.page.version": "ཐོན་རིམ: {{version}}",
   "error.dev.rootNotFound":
     "རྩ་བའི་ཆ་ཤས་འཚོལ་མ་ཐོབ། ཁྱོད་ཀྱི་ index.html ལུ་ཁ་སྐོང་འབད་ནི་བརྗེད་སོང་ག? ཡང་ན་ id ཁྱད་ཆོས་འདི་ཡིག་སྡེབ་འཛོལ་བ་འོང་ག?",

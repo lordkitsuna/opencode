@@ -261,12 +261,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Serli serweri işe girizeniňizde säwlik ýüze çykdy.",
   "error.page.details.label": "Roralňyşlyk maglumatlary",
   "error.page.action.restart": "Gaýtadan açyň",
-  "error.page.action.report": "Roralňyşlyk barada habar beriň",
-  "error.page.action.reported": "Roralňyşlyk habar berildi",
   "error.page.action.exportLogs": "Surnallary eksport ediň",
   "error.page.circular": "[Tegelek]",
-  "error.page.report.prefix": "Bu ýalňyşlygy OpenCode toparyna habar bermegiňizi haýyş edýäris",
-  "error.page.report.discord": "Diskord",
   "error.page.version": "Wersiýa: {{version}}",
   "error.dev.rootNotFound":
     "Kök elementi tapylmady index.html-e goşmagy ýatdan çykardyňyzmy? Ora-da id atributynyň ýalňyş ýazylan bolmagy mümkin?",

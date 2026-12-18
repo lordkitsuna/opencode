@@ -260,12 +260,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Při spouštění místního serveru došlo k chybě.",
   "error.page.details.label": "Podrobnosti o chybě",
   "error.page.action.restart": "Restartujte",
-  "error.page.action.report": "Nahlásit chybu",
-  "error.page.action.reported": "Nahlášena chyba",
   "error.page.action.exportLogs": "Exportovat protokoly",
   "error.page.circular": "[Kruhový]",
-  "error.page.report.prefix": "Nahlaste tuto chybu týmu OpenCode",
-  "error.page.report.discord": "dne Discord",
   "error.page.version": "Verze: {{version}}",
   "error.dev.rootNotFound":
     "Kořenový prvek nenalezen. Zapomněli jste to přidat do index.html? Nebo je možná chyba v atributu id?",

@@ -264,12 +264,8 @@ export const dict = {
   "error.page.description.localServerStartup": "දේශීය සේවාදායකය ආරම්භ කිරීමේදී දෝෂයක් ඇති විය.",
   "error.page.details.label": "දෝෂ විස්තර",
   "error.page.action.restart": "යළි අරඹන්න",
-  "error.page.action.report": "දෝෂය වාර්තා කරන්න",
-  "error.page.action.reported": "දෝෂය වාර්තා විය",
   "error.page.action.exportLogs": "ලොග් අපනයනය කරන්න",
   "error.page.circular": "[චක්‍රලේඛය]",
-  "error.page.report.prefix": "කරුණාකර මෙම දෝෂය OpenCode කණ්ඩායමට වාර්තා කරන්න",
-  "error.page.report.discord": "Discord මත",
   "error.page.version": "අනුවාදය: {{version}}",
   "error.dev.rootNotFound":
     "මූල මූලද්රව්යය හමු නොවීය. ඔබට එය ඔබගේ index.html වෙත එක් කිරීමට අමතකද? එසේත් නැතිනම් හැඳුනුම්පත වැරදි ලෙස සටහන් වී තිබේද?",
