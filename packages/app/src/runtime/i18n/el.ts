@@ -262,12 +262,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Παρουσιάστηκε σφάλμα κατά την εκκίνηση του τοπικού διακομιστή.",
   "error.page.details.label": "Λεπτομέρειες σφάλματος",
   "error.page.action.restart": "Επανεκκίνηση",
-  "error.page.action.report": "Αναφορά σφάλματος",
-  "error.page.action.reported": "Αναφέρθηκε σφάλμα",
   "error.page.action.exportLogs": "Εξαγωγή αρχείων καταγραφής",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "Αναφέρετε αυτό το σφάλμα στην ομάδα OpenCode",
-  "error.page.report.discord": "στο Discord",
   "error.page.version": "Έκδοση: {{version}}",
   "error.dev.rootNotFound":
     "Το στοιχείο ρίζας δεν βρέθηκε. Ξεχάσατε να το προσθέσετε στο index.html; Ή μήπως το χαρακτηριστικό id γράφτηκε λάθος;",

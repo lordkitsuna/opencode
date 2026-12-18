@@ -271,12 +271,8 @@ export const dict = {
   "error.page.description.localServerStartup": "مقامی سرور شروع کرتے وقت ایک خرابی پیش آگئی۔",
   "error.page.details.label": "خرابی کی تفصیلات",
   "error.page.action.restart": "دوبارہ شروع کریں۔",
-  "error.page.action.report": "خرابی کی اطلاع دیں",
-  "error.page.action.reported": "خرابی کی اطلاع دی گئی۔",
   "error.page.action.exportLogs": "لاگز برآمد کریں۔",
   "error.page.circular": "[سرکلر]",
-  "error.page.report.prefix": "براہ کرم OpenCode ٹیم کو اس غلطی کی اطلاع دیں۔",
-  "error.page.report.discord": "Discord پر",
   "error.page.version": "ورژن: \u2068{{version}}\u2069",
   "error.dev.rootNotFound":
     "روٹ عنصر نہیں ملا۔ کیا آپ اسے اپنے index.html میں شامل کرنا بھول گئے؟ یا ہو سکتا ہے کہ آئی ڈی وصف کی ہجے غلط ہو گئی ہو؟",

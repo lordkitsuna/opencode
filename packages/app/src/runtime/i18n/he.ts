@@ -269,12 +269,8 @@ export const dict = {
   "error.page.description.localServerStartup": "אירעה שגיאה בעת הפעלת השרת המקומי.",
   "error.page.details.label": "פרטי שגיאה",
   "error.page.action.restart": "הפעל מחדש",
-  "error.page.action.report": "דווח על שגיאה",
-  "error.page.action.reported": "שגיאה דווחה",
   "error.page.action.exportLogs": "ייצוא יומנים",
   "error.page.circular": "[מעגלי]",
-  "error.page.report.prefix": "אנא דווח על שגיאה זו לצוות OpenCode",
-  "error.page.report.discord": "ב-Discord",
   "error.page.version": "גרסה: {{version}}",
   "error.dev.rootNotFound":
     "רכיב השורש לא נמצא. שכחת להוסיף אותו ל-index.html שלך? או שאולי התכונה id נכתבה בצורה שגויה?",

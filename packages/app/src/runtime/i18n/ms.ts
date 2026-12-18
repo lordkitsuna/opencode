@@ -270,12 +270,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Ralat berlaku semasa memulakan pelayan setempat.",
   "error.page.details.label": "Butiran Ralat",
   "error.page.action.restart": "Mulakan semula",
-  "error.page.action.report": "Laporkan Ralat",
-  "error.page.action.reported": "Ralat Dilaporkan",
   "error.page.action.exportLogs": "Eksport Log",
   "error.page.circular": "[Bersepusing]",
-  "error.page.report.prefix": "Sila laporkan ralat ini kepada pasukan OpenCode",
-  "error.page.report.discord": "di Discord",
   "error.page.version": "Versi: {{version}}",
   "error.dev.rootNotFound":
     "Elemen root tidak ditemui. Adakah anda terlupa menambahnya ke index.html anda? Atau mungkin atribut id telah tersalah eja?",

@@ -45,3 +45,13 @@ Two things stay: the web app's update flow, which only offers a newer web build 
 ## Gotcha: `bun install` and the `ghostty-web` download (2026-12-18)
 
 In a network that blocks `api.github.com` for `anomalyco/ghostty-web`, `bun install` fails on that package and does not save `bun.lock`, so dependency removals don't reach the lockfile. In the cloud session the lockfile was edited by hand instead (remove the dependency, its patch and any package entry nothing references any more), then checked with `bun install --frozen-lockfile`: it refuses a lockfile that doesn't match `package.json` ("lockfile had changes") before it downloads anything. On a normal network just run `bun install`.
+
+## Telemetry, pairing and other opencode.ai pieces (2026-12-18)
+
+Decided by the user:
+
+- Remove all telemetry: Sentry and OTLP export. Logs stay in local files only.
+- The crash page asks people to report errors in the fork's GitHub issues (`https://github.com/lordkitsuna/opencode/issues`).
+- Pairing: drop the OpenTunnel relay, keep pairing on the local network (or through a tunnel the user runs).
+- Remove MCP OAuth (remote MCP servers that need opencode.ai-hosted client metadata) and hosted voice.
+- Keep: the npm plugin update check, managed policy and `.well-known` config, and the stats command without its opencode.ai links.

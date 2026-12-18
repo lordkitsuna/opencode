@@ -396,12 +396,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Paikallista palvelinta käynnistettäessä tapahtui virhe.",
   "error.page.details.label": "Virheen tiedot",
   "error.page.action.restart": "Käynnistä uudelleen",
-  "error.page.action.report": "Ilmoita virheestä",
-  "error.page.action.reported": "Virhe raportoitu",
   "error.page.action.exportLogs": "Vie lokit",
   "error.page.circular": "[Kehäviittaus]",
-  "error.page.report.prefix": "Ilmoita tästä virheestä OpenCode-tiimille",
-  "error.page.report.discord": "Discordissa",
   "error.page.version": "Versio: {{version}}",
   "error.dev.rootNotFound":
     "Juurielementtiä ei löydy. Unohditko lisätä sen index.html-tiedostoosi? Tai ehkä id-attribuutti on kirjoitettu väärin?",

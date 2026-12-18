@@ -417,12 +417,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Si è verificato un errore durante l'avvio del server locale.",
   "error.page.details.label": "Dettagli errore",
   "error.page.action.restart": "Riavvia",
-  "error.page.action.report": "Segnala errore",
-  "error.page.action.reported": "Errore segnalato",
   "error.page.action.exportLogs": "Esporta log",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "Segnala questo errore al team OpenCode",
-  "error.page.report.discord": "su Discord",
   "error.page.version": "Versione: {{version}}",
   "error.dev.rootNotFound":
     "Elemento radice non trovato. Hai dimenticato di aggiungerlo al tuo index.html? O forse l'attributo id è stato scritto in modo errato?",

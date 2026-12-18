@@ -468,12 +468,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Er is een fout opgetreden bij het starten van de lokale server.",
   "error.page.details.label": "Foutdetails",
   "error.page.action.restart": "Opnieuw opstarten",
-  "error.page.action.report": "Rapporteer fout",
-  "error.page.action.reported": "Fout gerapporteerd",
   "error.page.action.exportLogs": "Logboeken exporteren",
   "error.page.circular": "[Circulair]",
-  "error.page.report.prefix": "Rapporteer deze fout aan het OpenCode-team",
-  "error.page.report.discord": "op Discord",
   "error.page.version": "Versie: {{version}}",
   "error.dev.rootNotFound":
     "Root-element niet gevonden. Ben je vergeten het toe te voegen aan je index.html? Of is het id-attribuut misschien verkeerd gespeld?",

@@ -273,12 +273,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Villa kom upp þegar staðbundinn þjónn var ræstur.",
   "error.page.details.label": "Villuupplýsingar",
   "error.page.action.restart": "Endurræstu",
-  "error.page.action.report": "Tilkynna villu",
-  "error.page.action.reported": "Villa tilkynnt",
   "error.page.action.exportLogs": "Flytja út atvikaskrár",
   "error.page.circular": "[Hringbréf]",
-  "error.page.report.prefix": "Vinsamlegast tilkynnið þessa villu til OpenCode teymisins",
-  "error.page.report.discord": "á Discord",
   "error.page.version": "Útgáfa: {{version}}",
   "error.dev.rootNotFound":
     "Rótarþáttur fannst ekki. Gleymdirðu að bæta því við index.html þinn? Eða er id eigindin kannski rangt stafsett?",

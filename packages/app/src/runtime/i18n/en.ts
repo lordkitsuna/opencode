@@ -520,12 +520,10 @@ export const dict = {
   "error.page.details.label": "Error Details",
   "error.page.action.restart": "Restart",
   "error.page.action.reload": "Reload",
-  "error.page.action.report": "Report Error",
-  "error.page.action.reported": "Error Reported",
   "error.page.action.exportLogs": "Export Logs",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "Please report this error to the OpenCode team",
-  "error.page.report.discord": "on Discord",
+  "error.page.issue.prefix": "Please report this error",
+  "error.page.issue.link": "on GitHub",
   "error.page.version": "Version: {{version}}",
 
   "error.dev.rootNotFound":

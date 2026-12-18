@@ -270,12 +270,8 @@ export const dict = {
   "error.page.description.localServerStartup": "هنگام راه اندازی سرور محلی خطایی روی داد.",
   "error.page.details.label": "جزئیات خطا",
   "error.page.action.restart": "راه اندازی مجدد",
-  "error.page.action.report": "گزارش خطا",
-  "error.page.action.reported": "خطا گزارش شده است",
   "error.page.action.exportLogs": "صادرات سیاهههای مربوط",
   "error.page.circular": "[دایره]",
-  "error.page.report.prefix": "لطفاً این خطا را به تیم OpenCode گزارش دهید",
-  "error.page.report.discord": "در Discord",
   "error.page.version": "نسخه: {{version}}",
   "error.dev.rootNotFound":
     "عنصر ریشه یافت نشد. آیا فراموش کرده اید که آن را به index.html خود اضافه کنید؟ یا شاید ویژگی id اشتباه املایی داشته باشد؟",

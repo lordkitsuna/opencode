@@ -269,12 +269,8 @@ export const dict = {
   "error.page.description.localServerStartup": "កំហុសបានកើតឡើងខណៈពេលចាប់ផ្តើមម៉ាស៊ីនមេមូលដ្ឋាន។",
   "error.page.details.label": "ព័ត៌មានលម្អិតអំពីកំហុស",
   "error.page.action.restart": "ចាប់ផ្ដើមឡើងវិញ",
-  "error.page.action.report": "រាយការណ៍កំហុស",
-  "error.page.action.reported": "កំហុសត្រូវបានរាយការណ៍",
   "error.page.action.exportLogs": "នាំចេញកំណត់ហេតុ",
   "error.page.circular": "[សារាចរ]",
-  "error.page.report.prefix": "សូមរាយការណ៍ពីកំហុសនេះទៅកាន់ក្រុម OpenCode",
-  "error.page.report.discord": "នៅលើ Discord",
   "error.page.version": "កំណែ៖ {{version}}",
   "error.dev.rootNotFound":
     "រកមិនឃើញធាតុឫសទេ។ តើអ្នកភ្លេចបន្ថែមវាទៅ index.html របស់អ្នកទេ? ឬប្រហែលជាគុណលក្ខណៈលេខសម្គាល់ត្រូវបានសរសេរខុស?",

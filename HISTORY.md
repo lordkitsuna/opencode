@@ -38,3 +38,12 @@ One "as built" entry per finished step, newest last.
 - Separate commit: dropped the `astro`/`@astrojs/starlight` overrides that `remove-deploy-infra` left behind.
 - Tests: deleted with the removed code: cli 53 (plus 5 skipped), desktop 46, gui-plugins 76, tui 5, app 1 (the crash-page timeout test). Added cli 15 (plus 1 skipped) in the new installation test. The crash-page machine tests and the TUI global-event test were rewritten for what remains.
 - Separate commit: removed the two `packages/app` storage-migration cases for the deleted What's New stores (`plugin.updater.releaseNotes`, `plugin.updater.seen`). They live in `test-browser/plugin-migrations.test.ts`, which `bun run test:unit` does not run, so the step's checks missed them; `bun run test` in `packages/app` now passes.
+
+## remove-telemetry (cloud session, 2026-12-18)
+
+- Removed Sentry from the web app and desktop app (initialisation, error-boundary capture, source-map upload, the crash page's Report button) and its two dependencies. `desktopVersion()` moved from `startup/sentry.ts` to `startup/version.ts`.
+- Removed OTLP export and the eleven OpenTelemetry dependencies; `Observability.layer` builds only the local file loggers, as it did before whenever no endpoint was set.
+- The crash page links to the fork's GitHub issues with new English-only keys (`error.page.issue.*`); the old report and Discord keys are gone from every locale.
+- `bun.lock` edited by hand (16 dependency lines and 28 orphaned packages removed) and checked with `bun install --frozen-lockfile`.
+- Tests: deleted with the removed code: core 4 (OTLP resource and fallback), util 1 (OTLP export), app 1 (Report). The desktop first-paint test keeps its "no await before render" check without the Sentry part.
+- Recorded the user's decisions on telemetry, pairing, MCP OAuth, voice and the kept features in `docs/DECISIONS.md`.

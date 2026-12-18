@@ -261,12 +261,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Սխալ է տեղի ունեցել տեղական սերվերը գործարկելիս:",
   "error.page.details.label": "Սխալի մանրամասներ",
   "error.page.action.restart": "Վերագործարկեք",
-  "error.page.action.report": "Հաղորդել սխալ",
-  "error.page.action.reported": "Հաղորդվել է սխալ",
   "error.page.action.exportLogs": "Արտահանման մատյաններ",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "Խնդրում ենք հայտնել այս սխալի մասին OpenCode թիմին",
-  "error.page.report.discord": "Discord",
   "error.page.version": "Տարբերակ՝ {{version}}",
   "error.dev.rootNotFound":
     "Արմատային տարրը չի գտնվել։ Մոռացե՞լ եք այն ավելացնել ձեր index.html-ում: Կամ գուցե id հատկանիշը սխալ է գրվել:",

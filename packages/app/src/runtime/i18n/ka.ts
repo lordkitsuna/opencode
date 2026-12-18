@@ -260,12 +260,8 @@ export const dict = {
   "error.page.description.localServerStartup": "მოხდა შეცდომა ლოკალური სერვერის გაშვებისას.",
   "error.page.details.label": "შეცდომის დეტალები",
   "error.page.action.restart": "გადატვირთვა",
-  "error.page.action.report": "შეცდომის შესახებ შეტყობინება",
-  "error.page.action.reported": "მოხსენებული შეცდომა",
   "error.page.action.exportLogs": "ჟურნალების ექსპორტი",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "გთხოვთ, შეატყობინოთ ეს შეცდომა OpenCode გუნდს",
-  "error.page.report.discord": "Discord",
   "error.page.version": "ვერსია: {{version}}",
   "error.dev.rootNotFound":
     "ძირის ელემენტი ვერ მოიძებნა. დაგავიწყდათ მისი დამატება თქვენს index.html-ში? ან იქნებ id ატრიბუტი არასწორად არის დაწერილი?",

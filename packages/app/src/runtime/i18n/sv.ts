@@ -462,12 +462,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Ett fel uppstod vid start av den lokala servern.",
   "error.page.details.label": "Feldetaljer",
   "error.page.action.restart": "Starta om",
-  "error.page.action.report": "Rapportera fel",
-  "error.page.action.reported": "Fel rapporterat",
   "error.page.action.exportLogs": "Exportera loggar",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "Rapportera det här felet till OpenCode-teamet",
-  "error.page.report.discord": "på Discord",
   "error.page.version": "Version: {{version}}",
   "error.dev.rootNotFound":
     "Rotelementet hittades inte. Har du glömt att lägga till det i din index.html? Eller kanske id-attributet är felstavat?",

@@ -265,12 +265,8 @@ export const dict = {
   "error.page.description.localServerStartup": "स्थानीय सर्भर सुरु गर्दा त्रुटि भयो।",
   "error.page.details.label": "त्रुटि विवरण",
   "error.page.action.restart": "पुन: सुरु गर्नुहोस्",
-  "error.page.action.report": "त्रुटि रिपोर्ट गर्नुहोस्",
-  "error.page.action.reported": "त्रुटि रिपोर्ट गरियो",
   "error.page.action.exportLogs": "लग निर्यात गर्नुहोस्",
   "error.page.circular": "[परिपत्र]",
-  "error.page.report.prefix": "कृपया यो त्रुटि OpenCode टोलीलाई रिपोर्ट गर्नुहोस्",
-  "error.page.report.discord": "Discord मा",
   "error.page.version": "संस्करण: {{version}}",
   "error.dev.rootNotFound":
     "मूल तत्व फेला परेन। के तपाईंले यसलाई आफ्नो index.html मा थप्न बिर्सनुभयो? वा हुनसक्छ आईडी विशेषता गलत हिज्जे भयो?",

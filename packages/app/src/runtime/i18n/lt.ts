@@ -273,12 +273,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Paleidžiant vietinį serverį įvyko klaida.",
   "error.page.details.label": "Išsami informacija apie klaidą",
   "error.page.action.restart": "Paleisti iš naujo",
-  "error.page.action.report": "Pranešti apie klaidą",
-  "error.page.action.reported": "Pranešta apie klaidą",
   "error.page.action.exportLogs": "Eksportuoti žurnalus",
   "error.page.circular": "[Aplinkraštis]",
-  "error.page.report.prefix": "Praneškite apie šią klaidą OpenCode komandai",
-  "error.page.report.discord": "ant Discord",
   "error.page.version": "Versija: {{version}}",
   "error.dev.rootNotFound":
     "Šakninis elementas nerastas. Ar pamiršote jį įtraukti į index.html? O gal id atributas buvo neteisingai parašytas?",

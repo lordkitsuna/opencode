@@ -260,12 +260,8 @@ export const dict = {
   "error.page.description.localServerStartup": "A apărut o eroare la pornirea serverului local.",
   "error.page.details.label": "Detalii eroare",
   "error.page.action.restart": "Repornește",
-  "error.page.action.report": "Raportează eroarea",
-  "error.page.action.reported": "Eroare raportată",
   "error.page.action.exportLogs": "Exportă jurnalele",
   "error.page.circular": "[Ciclic]",
-  "error.page.report.prefix": "Te rugăm să raportezi această eroare echipei OpenCode",
-  "error.page.report.discord": "pe Discord",
   "error.page.version": "Versiune: {{version}}",
   "error.dev.rootNotFound":
     "Elementul root nu a fost găsit. L-ai adăugat în index.html? Sau poate atributul id este scris greșit?",

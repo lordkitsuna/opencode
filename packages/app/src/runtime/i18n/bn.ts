@@ -265,12 +265,8 @@ export const dict = {
   "error.page.description.localServerStartup": "স্থানীয় সার্ভার শুরু করার সময় একটি ত্রুটি ঘটেছে৷",
   "error.page.details.label": "ত্রুটি বিবরণ",
   "error.page.action.restart": "রিস্টার্ট করুন",
-  "error.page.action.report": "রিপোর্ট ত্রুটি",
-  "error.page.action.reported": "ত্রুটি রিপোর্ট করা হয়েছে",
   "error.page.action.exportLogs": "রপ্তানি লগ",
   "error.page.circular": "[সার্কুলার]",
-  "error.page.report.prefix": "অনুগ্রহ করে এই ত্রুটিটি OpenCode টিমের কাছে রিপোর্ট করুন",
-  "error.page.report.discord": "Discord-এ",
   "error.page.version": "সংস্করণ: {{version}}",
   "error.dev.rootNotFound":
     "মূল উপাদান পাওয়া যায়নি. আপনি কি আপনার index.html এ যোগ করতে ভুলে গেছেন? অথবা হয়তো আইডি অ্যাট্রিবিউট ভুল বানান হয়েছে?",

@@ -277,12 +277,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Đã xảy ra lỗi khi khởi động máy chủ cục bộ.",
   "error.page.details.label": "Chi tiết lỗi",
   "error.page.action.restart": "Khởi động lại",
-  "error.page.action.report": "Báo cáo lỗi",
-  "error.page.action.reported": "Đã báo lỗi",
   "error.page.action.exportLogs": "Xuất nhật ký",
   "error.page.circular": "[Vòng lặp]",
-  "error.page.report.prefix": "Vui lòng báo cáo lỗi này cho nhóm OpenCode",
-  "error.page.report.discord": "trên Discord",
   "error.page.version": "Phiên bản: {{version}}",
   "error.dev.rootNotFound":
     "Không tìm thấy phần tử gốc. Bạn đã quên thêm nó vào index.html của mình? Hoặc có thể thuộc tính id bị sai chính tả?",

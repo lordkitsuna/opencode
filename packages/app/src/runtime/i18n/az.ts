@@ -264,12 +264,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Lokal serveri işə salarkən xəta baş verdi.",
   "error.page.details.label": "Xəta detalları",
   "error.page.action.restart": "Yenidən başlat",
-  "error.page.action.report": "Xəta bildirin",
-  "error.page.action.reported": "Xəta bildirildi",
   "error.page.action.exportLogs": "Qeydləri ixrac edin",
   "error.page.circular": "[Dairəvi]",
-  "error.page.report.prefix": "Bu xətanı OpenCode komandasına",
-  "error.page.report.discord": "Discord-da bildirin",
   "error.page.version": "Versiya: {{version}}",
   "error.dev.rootNotFound":
     "Kök element tapılmadı. index.html-ə əlavə etməyi unutmusunuz? Yoxsa id atributu səhv yazılıb?",

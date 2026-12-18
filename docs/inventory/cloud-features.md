@@ -46,16 +46,11 @@ Removed in step `remove-opencode-account`:
 
 Left for the provider step (section 5): `@opencode/ai`'s opencode adapter (`packages/ai/src/providers/opencode*`, still used by `system-one` decision-protocol tests), the `opencode` and `opencode-go` ids special-cased in model lists and sorting (for example `packages/tui/src/component/model-options.tsx:27`, `packages/tui/src/mini/footer.command.tsx:1128`, `packages/app/src/providers/models/unpaid.tsx`), the ChatGPT messages in `to-session-error.ts`, and the opencode-specific codes in `packages/ai/src/provider-error.ts:94-96`.
 
-Still to remove:
+Decided by the user (2026-12-18):
 
-| Item                                            | Evidence                                                                                                                                        |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Hosted voice via opencode inference             | `packages/core/src/voice.ts:137` (verified)                                                                                                     |
-| MCP OAuth client metadata hosted on opencode.ai | `packages/core/src/mcp/oauth.ts:34`, `:228-229` (verified). Remote MCP OAuth as a whole is a separate decision.                                 |
-| Remote pairing through OpenTunnel               | `packages/cli/src/services/remote-tunnel.ts:3-70`, `packages/cli/src/commands/handlers/pair.ts`, `packages/gui-plugins/src/pairing/` (verified) |
-| Stats command (links opencode.ai)               | `packages/cli/src/commands/handlers/stats.ts:120,131` (verified)                                                                                |
-| Managed policy / `.well-known` remote config    | `packages/core/src/managed-policy.ts`, `packages/core/src/wellknown.ts` (inferred: organisation policy from connected accounts)                 |
-| Integrations (OAuth connections)                | `packages/core/src/integration.ts`, `packages/server/src/handlers/integration.ts` (inferred)                                                    |
+- Remove: hosted voice through opencode inference (`packages/core/src/voice.ts:137`); MCP OAuth for remote MCP servers, whose client metadata is hosted on opencode.ai (`packages/core/src/mcp/oauth.ts:34`, `:228-229`); the OpenTunnel relay for remote pairing (`packages/cli/src/services/remote-tunnel.ts:3-70`).
+- Keep: pairing on the local network (`packages/cli/src/commands/handlers/pair.ts`, `packages/gui-plugins/src/pairing/`, without the relay); managed policy and `.well-known` config (`packages/core/src/managed-policy.ts`, `packages/core/src/wellknown.ts`); the stats command, minus its opencode.ai links (`packages/cli/src/commands/handlers/stats.ts:120,131`).
+- Not yet decided: integrations (OAuth connections, `packages/core/src/integration.ts`, `packages/server/src/handlers/integration.ts`). Most of them belong to hosted providers and go with section 5; look at what is left then.
 
 ## 4. Updates and telemetry (steps `remove-updater`, `remove-telemetry`)
 
@@ -70,15 +65,19 @@ Kept: the web app's own update flow (`packages/gui-plugins/src/updater/web*.ts`)
 
 Left over, harmless: `packages/desktop/electron-builder.config.ts` still excludes parts of `ajv`, `js-yaml` and `@zip.js/zip.js` from the package; those rules were written for electron-updater's dependencies and now match little or nothing.
 
-Still to decide or remove:
+Removed in step `remove-telemetry`:
 
-| Item                                                  | Evidence                                                                                                                                                                                                              |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daily npm plugin update check                         | `packages/core/src/plugin/update.ts:9` (verified; checks the npm registry for plugins the user installed from npm, not opencode.ai; the user decides whether to keep it)                                              |
-| Sentry error reporting in the web app and desktop app | `@sentry/solid` and `@sentry/vite-plugin` in `packages/app/package.json` and `packages/desktop/package.json`; the crash page's Report button (`packages/app/src/shell/errors/error.tsx`, `sentry.capture`) (verified) |
-| Crash page feedback link                              | `packages/app/src/shell/errors/error.tsx`: `https://opencode.ai/desktop-feedback` (verified)                                                                                                                          |
-| OTLP trace/log export                                 | `packages/util/src/observability/otlp.ts:30,74-80`, `packages/util/src/observability.ts` (verified; only active when configured, so may be kept as opt-in: decide in that step)                                       |
-| Desktop build downloads a published CLI               | `packages/desktop/script/build.ts:9` and `packages/desktop/README.md` ("Build"): without a local `packages/cli/dist`, `dev` downloads upstream's published dev CLI (verified by comment; build time, not runtime)     |
+- Sentry in the web app and desktop app: initialisation (`packages/app/src/entry.tsx`, `packages/desktop/src/renderer/startup/sentry.ts`), the error boundary's capture (`packages/app/src/app.tsx`), the source-map upload (`packages/app/vite.config.ts`), the crash page's Report button, and the `@sentry/solid` and `@sentry/vite-plugin` dependencies.
+- OTLP trace and log export (`packages/util/src/observability/otlp.ts`) and the OpenTelemetry dependencies. `Observability.layer` now builds only the local file loggers.
+- The crash page's link now goes to the fork's GitHub issues instead of `opencode.ai/desktop-feedback` and Discord.
+
+Kept by the user's decision: the daily npm plugin update check (`packages/core/src/plugin/update.ts:9`); it only checks the npm registry for plugins the user installed from npm.
+
+Still open:
+
+| Item                                    | Evidence                                                                                                                                                                                                          |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Desktop build downloads a published CLI | `packages/desktop/script/build.ts:9` and `packages/desktop/README.md` ("Build"): without a local `packages/cli/dist`, `dev` downloads upstream's published dev CLI (verified by comment; build time, not runtime) |
 
 ## 5. Hosted model providers and catalog (step `local-providers-only`)
 

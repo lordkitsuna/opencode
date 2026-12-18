@@ -274,12 +274,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Дошло је до грешке при покретању локалног сервера.",
   "error.page.details.label": "Детаљи о грешци",
   "error.page.action.restart": "Поново покрените",
-  "error.page.action.report": "Извештај о грешци",
-  "error.page.action.reported": "пријављена грешка",
   "error.page.action.exportLogs": "Извоз евиденције",
   "error.page.circular": "[Цирцулар]",
-  "error.page.report.prefix": "пријавите ову грешку OpenCode тиму",
-  "error.page.report.discord": "дана Discord",
   "error.page.version": "Верзија: {{version}}",
   "error.dev.rootNotFound":
     "Основни елемент није пронађен. Да ли сте заборавили да га додате у свој index.html? Или је можда атрибут ид погрешно написан?",

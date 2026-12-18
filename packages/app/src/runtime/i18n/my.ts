@@ -270,12 +270,8 @@ export const dict = {
   "error.page.description.localServerStartup": "ဒေသတွင်းဆာဗာကို စတင်စဉ်တွင် အမှားအယွင်းတစ်ခု ဖြစ်ပွားခဲ့သည်။",
   "error.page.details.label": "အမှားအသေးစိတ်",
   "error.page.action.restart": "ပြန်လည်စတင်ပါ။",
-  "error.page.action.report": "အမှားအယွင်းကို တိုင်ကြားပါ။",
-  "error.page.action.reported": "Error အစီရင်ခံခဲ့သည်။",
   "error.page.action.exportLogs": "မှတ်တမ်းများ ထုတ်ယူရန်",
   "error.page.circular": "[မြို့ပတ်]",
-  "error.page.report.prefix": "ဤအမှားကို OpenCode အဖွဲ့ထံ တိုင်ကြားပါ",
-  "error.page.report.discord": "Discord တွင်",
   "error.page.version": "ဗားရှင်း- {{version}}",
   "error.dev.rootNotFound":
     "အမြစ်ဒြပ်စင်ကို ရှာမတွေ့ပါ။ ၎င်းကို သင်၏ index.html တွင် ထည့်ရန် မေ့သွားပါသလား။ ဒါမှမဟုတ် id attribute က စာလုံးပေါင်းမှားနေသလား။",

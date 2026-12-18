@@ -286,12 +286,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Pri spúšťaní lokálneho servera došlo k chybe.",
   "error.page.details.label": "Podrobnosti o chybe",
   "error.page.action.restart": "Reštartovať",
-  "error.page.action.report": "Nahlásiť chybu",
-  "error.page.action.reported": "Chyba nahlásená",
   "error.page.action.exportLogs": "Exportovať logy",
   "error.page.circular": "[Cyklické]",
-  "error.page.report.prefix": "Nahláste túto chybu tímu OpenCode",
-  "error.page.report.discord": "na Discorde",
   "error.page.version": "Verzia: {{version}}",
   "error.dev.rootNotFound":
     "Koreňový prvok sa nenašiel. Pridali ste ho do index.html? Alebo je atribút id napísaný nesprávne?",

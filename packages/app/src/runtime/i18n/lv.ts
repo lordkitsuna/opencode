@@ -260,12 +260,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Radās kļūda, startējot lokālo serveri.",
   "error.page.details.label": "Kļūdas detaļas",
   "error.page.action.restart": "Restartēt",
-  "error.page.action.report": "Ziņot par kļūdu",
-  "error.page.action.reported": "Kļūda ziņota",
   "error.page.action.exportLogs": "Eksportēt žurnālus",
   "error.page.circular": "[Ciklisks]",
-  "error.page.report.prefix": "Lūdzu, ziņojiet par šo kļūdu OpenCode komandai",
-  "error.page.report.discord": "Discord",
   "error.page.version": "Versija: {{version}}",
   "error.dev.rootNotFound":
     "Saknes elements nav atrasts. Vai aizmirsāt to pievienot index.html? Vai arī id atribūts ir kļūdaini uzrakstīts?",

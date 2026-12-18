@@ -273,12 +273,8 @@ export const dict = {
   "error.page.description.localServerStartup": "Došlo je do pogreške prilikom pokretanja lokalnog poslužitelja.",
   "error.page.details.label": "Pojedinosti o pogrešci",
   "error.page.action.restart": "Ponovno pokretanje",
-  "error.page.action.report": "Prijavi pogrešku",
-  "error.page.action.reported": "Prijavljena pogreška",
   "error.page.action.exportLogs": "Izvoz zapisnika",
   "error.page.circular": "[Kružni]",
-  "error.page.report.prefix": "Prijavite ovu grešku OpenCode timu",
-  "error.page.report.discord": "na Discord",
   "error.page.version": "Verzija: {{version}}",
   "error.dev.rootNotFound":
     "Korijenski element nije pronađen. Jeste li ga zaboravili dodati u svoj index.html? Ili je možda atribut id-a pogrešno napisan?",

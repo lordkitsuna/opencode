@@ -1,8 +1,7 @@
 import { TextField } from "@opencode/ui/text-field"
-import type { captureException } from "@sentry/solid"
 import { Logo } from "@opencode/ui/logo"
 import { Button } from "@opencode/ui/button"
-import { Component, createEffect, createSignal, on, onCleanup, onMount, Show, untrack } from "solid-js"
+import { Component, createEffect, createSignal, on, onCleanup, Show, untrack } from "solid-js"
 import { Predicate } from "effect"
 import { usePlatform } from "@/runtime/platform/platform"
 import { useLanguage } from "@/runtime/i18n/language"
@@ -11,10 +10,7 @@ import { errorDescriptionKey, errorStatus } from "./description"
 import {
   INITIAL_ERROR_PAGE_STATE,
   selectActionError,
-  selectCanReport,
   selectExportDisabled,
-  selectReportDisabled,
-  selectReported,
   transitionErrorPage,
   type ErrorPageEffect,
   type ErrorPageEvent,
@@ -266,7 +262,6 @@ export const ErrorPage: Component<ErrorPageProps> = (props) => {
   const formattedError = () => formatError(props.error, language.t)
   const status = () => errorStatus(props.error)
   const [pageState, setPageState] = createSignal(INITIAL_ERROR_PAGE_STATE)
-  let capture: typeof captureException | undefined
   // The crash record in flight, which Export Logs waits for instead of recording the crash twice.
   let recording: Promise<boolean> | undefined
   const timers = new Set<ReturnType<typeof setTimeout>>()
@@ -280,8 +275,6 @@ export const ErrorPage: Component<ErrorPageProps> = (props) => {
   }
 
   function run(effect: ErrorPageEffect) {
-    if (effect.type === "sentry.capture") return capture?.(props.error)
-
     if (effect.type === "fatal.record") {
       const attempt = effect.attempt
       void record(attempt)
@@ -360,17 +353,6 @@ export const ErrorPage: Component<ErrorPageProps> = (props) => {
     ),
   )
 
-  onMount(() => {
-    void import("@sentry/solid")
-      .then(({ captureException, isEnabled }) => {
-        const enabled = isEnabled()
-
-        if (enabled) capture = captureException
-        dispatch({ type: "sentry.loaded", enabled })
-      })
-      .catch(() => undefined)
-  })
-
   onCleanup(() => {
     timers.forEach(clearTimeout)
     dispatch({ type: "disposed" })
@@ -416,29 +398,20 @@ export const ErrorPage: Component<ErrorPageProps> = (props) => {
               {language.t("error.page.action.exportLogs")}
             </Button>
           </Show>
-          <Show when={selectCanReport(pageState())}>
-            <Button
-              size="large"
-              disabled={selectReportDisabled(pageState())}
-              onClick={() => dispatch({ type: "report.clicked" })}
-            >
-              {language.t(selectReported(pageState()) ? "error.page.action.reported" : "error.page.action.report")}
-            </Button>
-          </Show>
         </div>
         <Show when={selectActionError(pageState())}>
           {(message) => <p class="text-xs text-text-danger-base text-center max-w-2xl">{message()}</p>}
         </Show>
         <div class="flex flex-col items-center gap-2 text-xs text-center">
           <div class="flex flex-wrap items-center justify-center gap-1">
-            {language.t("error.page.report.prefix")}
+            {language.t("error.page.issue.prefix")}
             <button
               type="button"
               class="flex items-center text-text-interactive-base gap-1"
-              onClick={() => platform.openExternal("https://opencode.ai/desktop-feedback")}
+              onClick={() => platform.openExternal("https://github.com/lordkitsuna/opencode/issues")}
             >
-              <div>{language.t("error.page.report.discord")}</div>
-              <Icon name="discord" class="text-text-interactive-base" />
+              <div>{language.t("error.page.issue.link")}</div>
+              <Icon name="github" class="text-text-interactive-base" />
             </button>
           </div>
           <Show when={platform.version}>
