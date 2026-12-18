@@ -35,3 +35,13 @@ Sessions recorded before the fork may hold the opencode.ai error types `provider
 ## Usage limits removed rather than adapted (2026-12-18)
 
 The usage-limits feature (route, schema, dialogs, labels) only ever showed an opencode.ai Console workspace's Go allowance and budgets. Local servers have no such budgets, so it was removed whole, not generalised. The TUI prompt footer keeps its generic `limit` layout slot (`packages/tui/src/component/prompt/metadata.tsx`) because its layout tests are built around it; nothing fills it now.
+
+## No self-update (2026-12-18)
+
+Nothing in the fork updates itself: the CLI, TUI and desktop app had updaters that checked opencode.ai, npm, Homebrew and WinGet and installed upstream's releases, which would replace a fork build with upstream's. They were removed rather than pointed elsewhere, because the fork has no release channel (see "No release pipeline"). Install a new build yourself.
+
+Two things stay: the web app's update flow, which only offers a newer web build served by the local server, and `opencode uninstall`'s install-method detection (`packages/cli/src/services/installation.ts`), which still recognises upstream's channels so an upstream install can be removed. A fork build matches none of them, and uninstall then says to remove the binary by hand, as before. Config keys `update` and `autoupdate` still parse so existing configs load.
+
+## Gotcha: `bun install` and the `ghostty-web` download (2026-12-18)
+
+In a network that blocks `api.github.com` for `anomalyco/ghostty-web`, `bun install` fails on that package and does not save `bun.lock`, so dependency removals don't reach the lockfile. In the cloud session the lockfile was edited by hand instead (remove the dependency, its patch and any package entry nothing references any more), then checked with `bun install --frozen-lockfile`: it refuses a lockfile that doesn't match `package.json` ("lockfile had changes") before it downloads anything. On a normal network just run `bun install`.

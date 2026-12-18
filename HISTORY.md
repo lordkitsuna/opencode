@@ -27,3 +27,13 @@ One "as built" entry per finished step, newest last.
 - Kept for the provider step: `@opencode/ai`'s opencode adapter and the cosmetic `opencode` provider-id checks.
 - Tests: deleted tests only for removed code (core 103, app 26, tui 14, server 3, session-ui 2; each count checked by running those tests on the old code). Narrowed two tests to the parts still in scope: the plugin-supervisor removal test (policy plugin only) and the embedder-fetch test (remote MCP only). The client API-shape test no longer lists the removed route.
 - Found: `bun run typecheck:e2e` in `packages/app` fails with 178 errors that none of the touched files cause (the same 178 with the deleted SST type files put back). It is not part of `bun run check`.
+
+## remove-updater (cloud session, 2026-12-18)
+
+- CLI: removed the updater service, the `upgrade` command and the default command's background update checks. Install-method detection and removal for `opencode uninstall` moved unchanged into `packages/cli/src/services/installation.ts`, with their tests in `packages/cli/test/installation.test.ts`.
+- TUI: removed the update notice, `/update` and the update line of the exit message.
+- Server, schema, API: removed the ephemeral installation events and their unused server hooks; regenerated `openapi.json` and the client.
+- Desktop and web GUI: removed the desktop updater (electron-updater, update feeds, `app-update.yml`), What's New and beta notes, the release-notes setting, the crash page's update buttons and the `@opencode/plugin/gui/updater` contract. The web app's local service-worker update flow stays.
+- `bun.lock` edited by hand because `bun install` cannot save it here (see `docs/DECISIONS.md`); checked with `bun install --frozen-lockfile`.
+- Separate commit: dropped the `astro`/`@astrojs/starlight` overrides that `remove-deploy-infra` left behind.
+- Tests: deleted with the removed code: cli 53 (plus 5 skipped), desktop 46, gui-plugins 76, tui 5, app 1 (the crash-page timeout test). Added cli 15 (plus 1 skipped) in the new installation test. The crash-page machine tests and the TUI global-event test were rewritten for what remains.
