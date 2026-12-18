@@ -46,6 +46,7 @@ describe("stats rendering", () => {
     expect(output).toContain("80.0% tool success · 2 active days · best streak 2 days")
     expect(output).not.toContain("private_tool")
     expect(output).not.toContain("$12.34")
+    expect(output).not.toContain("opencode.ai")
   })
 
   test("renders shared intensity levels and partial month labels", () => {
