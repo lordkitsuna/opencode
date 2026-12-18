@@ -63,3 +63,4 @@ One "as built" entry per finished step, newest last.
 - `packages/ai/src/experimental/realtime.ts`: the generic `baseURL`/`headers` options stay; their comments no longer name OpenCode's host.
 - Voice through OpenAI, xAI and Google is kept for now and goes with the hosted-provider step.
 - Tests: deleted core 1 (the hosted GPT-Live test). The model-list test now checks that a Console connection leaves GPT-Live unavailable.
+- Separate commit: removed a comment in `packages/client/src/solid/data.ts` that `remove-opencode-account` left behind when it removed the `usageLimits` field it described.
