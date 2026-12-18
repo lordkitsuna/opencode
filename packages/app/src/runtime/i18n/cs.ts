@@ -544,7 +544,6 @@ export const dict = {
   "workspace.status.dirty": "V tomto pracovním prostoru byly zjištěny nesloučené změny.",
   "workspace.delete.confirm": 'Odstranit pracovní prostor "{{name}}"?',
   "workspace.delete.button": "Odstranit pracovní prostor",
-  "dialog.usageExceeded.dontShowAgain": "Znovu nezobrazovat",
   "provider.disconnect.toast.noCredentials.description":
     "Pro {{provider}} nebyly nalezeny žádné vyměnitelné přihlašovací údaje.",
   "provider.disconnect.toast.failed.description": "Odpojení {{provider}} se nezdařilo.",

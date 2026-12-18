@@ -251,7 +251,6 @@ export const dict = {
   "dialog.project.edit.color.select": "בחר צבע {{color}}",
   "dialog.project.edit.worktree.startup": "סקריפט אתחול סביבת העבודה",
   "dialog.project.edit.worktree.startup.placeholder": "לדוגמה: bun install",
-  "dialog.usageExceeded.dontShowAgain": "אל תראה שוב",
   "toast.permissions.autoaccept.on.title": "קבלת הרשאות אוטומטית",
   "toast.permissions.autoaccept.on.description": "בקשות הרשאה יאושרו אוטומטית",
   "toast.permissions.autoaccept.off.title": "הקבלה האוטומטית של הרשאות הופסקה",

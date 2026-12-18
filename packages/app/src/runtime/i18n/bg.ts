@@ -546,7 +546,6 @@ export const dict = {
   "workspace.status.dirty": "Открити са необединени промени в това работно пространство.",
   "workspace.delete.confirm": "Да се ​​изтрие ли работното пространство „{{name}}“?",
   "workspace.delete.button": "Изтриване на работното пространство",
-  "dialog.usageExceeded.dontShowAgain": "Не показвай отново",
   "provider.disconnect.toast.noCredentials.description":
     "Няма намерени подвижни идентификационни данни за {{provider}}.",
   "provider.disconnect.toast.failed.description": "Неуспешно прекъсване на връзката {{provider}}.",

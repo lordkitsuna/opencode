@@ -550,7 +550,6 @@ export const dict = {
   "workspace.status.dirty": "تغییرات ادغام نشده در این فضای کاری شناسایی شد.",
   "workspace.delete.confirm": "فضای کاری «{{name}}» حذف شود؟",
   "workspace.delete.button": "حذف فضای کاری",
-  "dialog.usageExceeded.dontShowAgain": "دیگر نشان نده",
   "toast.migration.failed.title": "انتقال داده‌ها ناموفق بود",
   "command.session.background": "انتقال به پس‌زمینه",
   "settings.tab.preferences": "ترجیحات",

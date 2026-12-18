@@ -545,7 +545,6 @@ export const dict = {
   "workspace.status.dirty": "Ushbu ish maydonida birlashtirilmagan o'zgarishlar aniqlandi.",
   "workspace.delete.confirm": '"{{name}}" ish maydoni o‘chirilsinmi?',
   "workspace.delete.button": "Ish maydonini o'chirish",
-  "dialog.usageExceeded.dontShowAgain": "Boshqa ko‘rsatma",
   "toast.migration.failed.title": "Maʼlumotlarni ko‘chirish amalga oshmadi",
   "command.session.background": "Fonga o‘tkazish",
   "settings.tab.preferences": "Afzalliklar",

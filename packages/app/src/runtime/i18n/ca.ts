@@ -578,7 +578,6 @@ export const dict = {
   "workspace.status.dirty": "S'han detectat canvis no combinats en aquest espai de treball.",
   "workspace.delete.confirm": 'Voleu suprimir l\'espai de treball "{{name}}"?',
   "workspace.delete.button": "Suprimeix l'espai de treball",
-  "dialog.usageExceeded.dontShowAgain": "No ho tornis a mostrar",
   "provider.disconnect.toast.noCredentials.description": "No s'han trobat credencials eliminables per a {{provider}}.",
   "provider.disconnect.toast.failed.description": "No s'ha pogut desconnectar {{provider}}.",
   "toast.migration.failed.title": "La migració de dades ha fallat",

@@ -534,7 +534,6 @@ export const dict = {
   "workspace.status.dirty": "ያልተቀላቀሉ ለውጦች በዚህ workspace ላይ ተገኝተዋል።",
   "workspace.delete.confirm": 'Workspace "{{name}}" ይሰረዝ?',
   "workspace.delete.button": "Workspaceን ሰርዝ",
-  "dialog.usageExceeded.dontShowAgain": "እንደገና አታሳይ",
   "toast.migration.failed.title": "የውሂብ ፍልሰት አልተሳካም",
   "command.session.background": "ወደ ዳራ አንቀሳቅስ",
   "settings.tab.preferences": "ምርጫዎች",

@@ -604,7 +604,6 @@ export const dict = {
   "workspace.status.error": "Tidak dapat mengesahkan status git.",
   "workspace.status.dirty": "Perubahan belum digabungkan dikesan dalam ruang kerja ini.",
   "workspace.delete.button": "Padam ruang kerja",
-  "dialog.usageExceeded.dontShowAgain": "Jangan tunjukkan lagi",
   "desktop.menu.installCli": "Pasang CLI...",
   "desktop.cli.installed.title": "CLI Dipasang",
   "desktop.cli.installed.message":

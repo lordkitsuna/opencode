@@ -546,7 +546,6 @@ export const dict = {
   "workspace.status.dirty": "Энэ ажлын талбарт нэгтгэгдээгүй өөрчлөлтүүд илэрсэн.",
   "workspace.delete.confirm": '"{{name}}" ажлын талбарыг устгах уу?',
   "workspace.delete.button": "Ажлын талбарыг устгах",
-  "dialog.usageExceeded.dontShowAgain": "Дахин бүү харуул",
   "toast.migration.failed.title": "Өгөгдөл шилжүүлэлт амжилтгүй боллоо",
   "command.session.background": "Арын горимд шилжүүлэх",
   "settings.tab.preferences": "Тохируулга",

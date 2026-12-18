@@ -459,7 +459,6 @@ export const dict = {
   "dialog.project.edit.color.select": "Selecionar cor {{color}}",
   "dialog.project.edit.worktree.startup": "Script de inicialização do espaço de trabalho",
   "dialog.project.edit.worktree.startup.placeholder": "Ex.: bun install",
-  "dialog.usageExceeded.dontShowAgain": "Não mostrar novamente",
 
   "toast.permissions.autoaccept.on.title": "Aceitando permissões automaticamente",
   "toast.permissions.autoaccept.on.description": "Solicitações de permissão serão aprovadas automaticamente",

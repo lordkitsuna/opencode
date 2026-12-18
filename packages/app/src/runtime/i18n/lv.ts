@@ -576,7 +576,6 @@ export const dict = {
   "workspace.status.dirty": "Šajā darba vidē ir nesapludinātas izmaiņas.",
   "workspace.delete.confirm": 'Dzēst darbvietu "{{name}}"?',
   "workspace.delete.button": "Dzēst darbvietu",
-  "dialog.usageExceeded.dontShowAgain": "Vairs nerādīt",
   "provider.disconnect.toast.noCredentials.description": "Nav atrasti noņemami {{provider}} akreditācijas dati.",
   "provider.disconnect.toast.failed.description": "Neizdevās atvienot {{provider}}.",
   "toast.migration.failed.title": "Datu migrācija neizdevās",

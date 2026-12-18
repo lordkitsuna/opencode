@@ -559,7 +559,6 @@ export const dict = {
   "workspace.status.dirty": "މި ވޯކްސްޕޭސްގައި ފާހަގަ ނުކުރެވި ހުރި ބަދަލުތައް.",
   "workspace.delete.confirm": 'ވޯކްސްޕޭސް "\u2068{{name}}\u2069" ފުހެލަންތަ؟',
   "workspace.delete.button": "ވޯކްސްޕޭސް ފުހެލުން",
-  "dialog.usageExceeded.dontShowAgain": "އަލުން ނުދައްކާ",
   "provider.disconnect.toast.noCredentials.description":
     "\u2068{{provider}}\u2069 އަށް ނައްތާލެވޭ އެއްވެސް ކްރެޑެންޝަލެއް ނުފެނުނެވެ.",
   "provider.disconnect.toast.failed.description": "\u2068{{provider}}\u2069 ޑިސްކަނެކްޓް ނުކުރެވުނެވެ.",

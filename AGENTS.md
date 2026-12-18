@@ -34,7 +34,10 @@
 
 The other packages pass with no failures or skips: schema 92, util 140, protocol 14, plugin 37, merman 508, latex 123, patchmark 23, plugin-browser 89, http-recorder 53, httpapi-codegen 103, sdk 39, simulation 48, function 7, nav-menus 11, theme 2, script 6.
 
-Removed since the baseline: `function` (step `remove-deploy-infra`, 7 tests); `bun run check` now runs 27 turbo tasks.
+Removed since the baseline, by step (tests that went with deleted code):
+
+- `remove-deploy-infra`: `function` (7). `bun run check` now runs 27 turbo tasks.
+- `remove-opencode-account`: core 103, app 26, tui 14, server 3, session-ui 2. oxlint warnings 550 → 524.
 
 The 8 failures came from a cloud container (root user, no IPv6, git 2.43, UTC), not from the code: server's 3 OpenAI OAuth callback tests fail with `EAFNOSUPPORT` on IPv6 listen; core's 2 `flock` "unwritable lock root" tests can't fail as root; core's 2 git error-message tests and codemode's invalid-Date setter test are inferred to depend on the git version and time zone. Re-check them on a normal machine before treating them as regressions.
 

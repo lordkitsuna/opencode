@@ -17,3 +17,13 @@ One "as built" entry per finished step, newest last.
 - Kept `strobe.json` and `@hona/strobe`: they are a local benchmark harness, not a hosted service (the first inventory had this wrong).
 - `bun run check` and all package tests match the baseline; `function`'s 7 tests are gone with the package.
 - Scope change recorded in the same PR: the TUI, `run`, mini mode and ACP are kept, so the planned `remove-tui` step was dropped. The opencode.ai work is split into several PRs (see `PROGRESS.md`).
+
+## remove-opencode-account (cloud session, 2026-12-18)
+
+- Removed the opencode.ai Console account, the opencode provider plugin (Zen/Go, device login, Console skills, instructions and web search), server-side watches, and `OPENCODE_DISABLE_FREE_MODELS`.
+- Removed usage limits end to end, including the experimental route `/api/experimental/usage/limits`; regenerated `packages/protocol/openapi.json` and the client.
+- Removed the Go upsell, limit dialogs, tray, `/usage` dialogs and limit labels from the web GUI and the TUI, with their translation strings (only keys no remaining code uses).
+- Old opencode.ai session errors keep their schema types and now render as plain errors (`docs/DECISIONS.md`).
+- Kept for the provider step: `@opencode/ai`'s opencode adapter and the cosmetic `opencode` provider-id checks.
+- Tests: deleted tests only for removed code (core 103, app 26, tui 14, server 3, session-ui 2; each count checked by running those tests on the old code). Narrowed two tests to the parts still in scope: the plugin-supervisor removal test (policy plugin only) and the embedder-fetch test (remote MCP only). The client API-shape test no longer lists the removed route.
+- Found: `bun run typecheck:e2e` in `packages/app` fails with 178 errors that none of the touched files cause (the same 178 with the deleted SST type files put back). It is not part of `bun run check`.

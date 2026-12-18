@@ -442,7 +442,6 @@ export const dict = {
   "dialog.project.edit.color.select": "Välj färgen {{color}}",
   "dialog.project.edit.worktree.startup": "Startskript för arbetsyta",
   "dialog.project.edit.worktree.startup.placeholder": "t.ex. bun install",
-  "dialog.usageExceeded.dontShowAgain": "Visa inte igen",
 
   "toast.permissions.autoaccept.on.title": "Autoaccepterar behörigheter",
   "toast.permissions.autoaccept.on.description": "Behörighetsförfrågningar kommer att godkännas automatiskt",

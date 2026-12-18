@@ -256,7 +256,6 @@ export const dict = {
   "dialog.project.edit.color.select": "Chọn màu {{color}}",
   "dialog.project.edit.worktree.startup": "Tập lệnh khởi động không gian làm việc",
   "dialog.project.edit.worktree.startup.placeholder": "ví dụ: bun install",
-  "dialog.usageExceeded.dontShowAgain": "Không hiển thị lại",
 
   "toast.permissions.autoaccept.on.title": "Tự động chấp nhận quyền",
   "toast.permissions.autoaccept.on.description": "Yêu cầu quyền sẽ được tự động phê duyệt",

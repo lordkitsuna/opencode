@@ -567,7 +567,6 @@ export const dict = {
   "workspace.status.dirty": "Selles tööruumis tuvastati ühendamata muudatused.",
   "workspace.delete.confirm": 'Kas kustutada tööruum "{{name}}"?',
   "workspace.delete.button": "Kustuta tööruum",
-  "dialog.usageExceeded.dontShowAgain": "Ära kuva enam",
   "provider.disconnect.toast.noCredentials.description": "Pakkuja {{provider}} jaoks ei leitud eemaldatavaid mandaate.",
   "provider.disconnect.toast.failed.description": "Pakkuja {{provider}} ühenduse katkestamine ebaõnnestus.",
   "toast.migration.failed.title": "Andmete migreerimine ebaõnnestus",

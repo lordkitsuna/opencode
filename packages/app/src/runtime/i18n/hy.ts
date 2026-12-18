@@ -544,7 +544,6 @@ export const dict = {
   "workspace.status.dirty": "Չմիաձուլված փոփոխություններ են հայտնաբերվել այս աշխատանքային տարածքում։",
   "workspace.delete.confirm": "Ջնջե՞լ «{{name}}» աշխատանքային տարածքը",
   "workspace.delete.button": "Ջնջել աշխատանքային տարածքը",
-  "dialog.usageExceeded.dontShowAgain": "Այլևս չցուցադրել",
   "toast.migration.failed.title": "Տվյալների տեղափոխումը ձախողվեց",
   "command.session.background": "Տեղափոխել հետին պլան",
   "settings.tab.preferences": "Նախընտրություններ",
