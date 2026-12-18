@@ -56,4 +56,3 @@ One "as built" entry per finished step, newest last.
 - Removed `@opentunnel/client` (and `@opentunnel/protocol`) from `packages/cli/package.json`, `bunfig.toml` and `bun.lock`, edited by hand and checked with `bun install --frozen-lockfile`.
 - Updated the `packages/gui-plugins/README.md` pairing walkthrough (its source blocks are checked by `sdk-docs`) and two stale mentions in `packages/gui-plugins/AGENTS.md`; the pairing stories now show the page with and without main.
 - Tests: deleted with the removed code: cli 7 (remote consent 5, remote service settings 2), gui-plugins 29 (copy machine 6, remote address 3, page machine 17, main command queue 3). The page machine, main machine and dispatch tests were rewritten for the display setting alone; the server's remote-URL test now checks that `/api/info` lists the local address.
-
