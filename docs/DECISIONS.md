@@ -53,5 +53,7 @@ Decided by the user:
 - Remove all telemetry: Sentry and OTLP export. Logs stay in local files only.
 - The crash page asks people to report errors in the fork's GitHub issues (`https://github.com/lordkitsuna/opencode/issues`).
 - Pairing: drop the OpenTunnel relay, keep pairing on the local network (or through a tunnel the user runs).
+- Desktop pairing (decided while building `remove-remote-pairing`): the desktop's pairing dialog only ever paired through the relay: its link and QR code used the server's HTTPS address, which only the tunnel provided. The dialog, its QR code and copy link are removed. Settings → Pairing tells people to run `opencode pair` in a terminal, which prints LAN addresses, a code and a QR code, and keeps "Keep screen active".
+- Old service configs that set `remote` or `remoteAccepted` still load: the keys are ignored, and the next `opencode service set` drops them.
 - Remove MCP OAuth (remote MCP servers that need opencode.ai-hosted client metadata) and hosted voice.
 - Keep: the npm plugin update check, managed policy and `.well-known` config, and the stats command without its opencode.ai links.

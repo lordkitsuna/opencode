@@ -1,14 +1,13 @@
-import { PairingHost, pairingRemote } from "../../../stories/mocks/gui-plugins/pairing"
+import { PairingHost, pairingMain } from "../../../stories/mocks/gui-plugins/pairing"
 import PairingPage from "./page"
 
-const story = (remote: { enabled: boolean; fails?: boolean; screenFails?: boolean }, main = true) => ({
+const story = (input: { screenFails?: boolean }, main = true) => ({
   render: () => {
-    const mock = pairingRemote(remote)
+    const mock = pairingMain(input)
 
     return (
       <PairingHost>
         <PairingPage
-          server={() => mock.server}
           pairing={() =>
             main ? { status: "active", value: mock.client, generation: 1 } : { status: "inactive", reason: "disabled" }
           }
@@ -24,23 +23,17 @@ export default {
   parameters: {
     docs: {
       description: {
-        component: "Settings → Pairing on desktop: pair a device from anywhere through remote access, and its QR code.",
+        component: "Settings → Pairing on desktop: how to pair from the terminal, and the display sleep setting.",
       },
     },
   },
 }
 
-/** Remote access is on, so Pair device shows the QR code at once. */
-export const RemoteOn = story({ enabled: true })
+/** Pairing's main side answers, so the display sleep setting shows. */
+export const Default = story({})
 
-/** The first pairing turns remote access on, then shows the QR code once the tunnel connects. */
-export const FirstPairing = story({ enabled: false })
-
-/** Remote access cannot be turned on, so the dialog offers to try again. */
-export const SetupFails = story({ enabled: false, fails: true })
-
-/** Pairing's main side is not running, so remote access cannot be turned on and pairing is unavailable. */
-export const WithoutMainProcess = story({ enabled: false }, false)
+/** Pairing's main side is not running, so only the pairing instructions show. */
+export const WithoutMainProcess = story({}, false)
 
 /** The display sleep setting cannot be read at first; after the retries, Try again reads it and the switch stays enabled. */
-export const ScreenSettingFails = story({ enabled: true, screenFails: true })
+export const ScreenSettingFails = story({ screenFails: true })

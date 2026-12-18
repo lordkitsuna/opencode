@@ -47,3 +47,12 @@ One "as built" entry per finished step, newest last.
 - `bun.lock` edited by hand (16 dependency lines and 28 orphaned packages removed) and checked with `bun install --frozen-lockfile`.
 - Tests: deleted with the removed code: core 4 (OTLP resource and fallback), util 1 (OTLP export), app 1 (Report). The desktop first-paint test keeps its "no await before render" check without the Sentry part.
 - Recorded the user's decisions on telemetry, pairing, MCP OAuth, voice and the kept features in `docs/DECISIONS.md`.
+
+## remove-remote-pairing (cloud session, 2026-12-18)
+
+- CLI and server: removed the OpenTunnel relay (`packages/cli/src/services/remote-tunnel.ts`), the server's remote URLs, the background service's `remote` setting with its consent and route repair, and `opencode pair --remote`/`--yes`. `opencode pair` prints the local network addresses, as before without `--remote`.
+- Old service configs that set remote access still load; the keys are ignored and drop out on the next write (new test in `packages/cli/test/service.test.ts`).
+- Desktop: the pairing settings page no longer has the dialog, QR code, copy link or remote-access switch, because without the relay they had nothing to show (user decision, `docs/DECISIONS.md`). It now tells people to run `opencode pair` and keeps "Keep screen active". Pairing's main entry only holds the display sleep blocker; its machines lost the service-command queue.
+- Removed `@opentunnel/client` (and `@opentunnel/protocol`) from `packages/cli/package.json`, `bunfig.toml` and `bun.lock`, edited by hand and checked with `bun install --frozen-lockfile`.
+- Updated the `packages/gui-plugins/README.md` pairing walkthrough (its source blocks are checked by `sdk-docs`) and two stale mentions in `packages/gui-plugins/AGENTS.md`; the pairing stories now show the page with and without main.
+- Tests: deleted with the removed code: cli 7 (remote consent 5, remote service settings 2), gui-plugins 29 (copy machine 6, remote address 3, page machine 17, main command queue 3). The page machine, main machine and dispatch tests were rewritten for the display setting alone; the server's remote-URL test now checks that `/api/info` lists the local address.

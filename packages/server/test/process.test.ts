@@ -233,15 +233,14 @@ async function readUntil(reader: ReadableStreamDefaultReader<Uint8Array>, expect
   }
 }
 
-it.live("server info lists remote URLs alongside local addresses while they are available", () =>
+it.live("server info lists the local address", () =>
   Effect.gen(function* () {
-    const remote = { urls: ["https://example.opentunnel.xyz"] as ReadonlyArray<string> }
-    const server = yield* ServerProcess.start<never, never>(
-      { hostname: "127.0.0.1", port: 0, password: "secret", database: { path: ":memory:" } },
-      undefined,
-      undefined,
-      () => remote.urls,
-    )
+    const server = yield* ServerProcess.start<never, never>({
+      hostname: "127.0.0.1",
+      port: 0,
+      password: "secret",
+      database: { path: ":memory:" },
+    })
     const base = HttpServer.formatAddress(server.address)
     const info = () =>
       Effect.promise(() =>
@@ -250,8 +249,6 @@ it.live("server info lists remote URLs alongside local addresses while they are 
         ),
       )
 
-    expect((yield* info()).urls).toEqual([base, "https://example.opentunnel.xyz"])
-    remote.urls = []
     expect((yield* info()).urls).toEqual([base])
   }),
 )
